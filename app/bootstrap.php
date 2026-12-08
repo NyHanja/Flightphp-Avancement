@@ -8,6 +8,7 @@ Flight::set('flight.log_errors', true);
 Flight::map('db', function () {
     return Db::get();
 });
+require_once __DIR__ . '/helpers.php';
 
 // Dossier des vues
 Flight::set('flight.views.path', __DIR__ . '/views');
