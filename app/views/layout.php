@@ -1,28 +1,39 @@
 <?php
-// Gabarit commun (version minimale, le membre 2 le complétera).
+// Gabarit commun à toutes les pages.
 // $title : titre de la page ; $content : HTML préparé par Flight::render(..., 'content')
 $flash = Flash::get();
+$user  = Auth::user();
 ?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title><?= htmlspecialchars($title ?? 'Papeterie') ?> · Papeterie</title>
+    <title><?= e($title ?? 'Papeterie') ?> · Papeterie</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
 </head>
 <body class="bg-light">
     <nav class="navbar navbar-dark bg-dark mb-4">
         <div class="container">
             <a class="navbar-brand" href="/">Papeterie</a>
-            <!-- Menu à compléter (membre 2) -->
+
+            <div class="d-flex align-items-center gap-3">
+                <?php if ($user): ?>
+                    <span class="navbar-text text-white">
+                        <?= e($user['prenom'] . ' ' . $user['nom']) ?> (<?= e($user['role']) ?>)
+                    </span>
+                <?php else: ?>
+                    <a class="nav-link text-white" href="/login">Connexion</a>
+                    <a class="nav-link text-white" href="/register">Inscription</a>
+                <?php endif; ?>
+            </div>
         </div>
     </nav>
 
     <main class="container">
         <?php if ($flash): ?>
             <div class="alert alert-<?= $flash['type'] === 'success' ? 'success' : 'danger' ?>">
-                <?= htmlspecialchars($flash['message']) ?>
+                <?= e($flash['message']) ?>
             </div>
         <?php endif; ?>
 
