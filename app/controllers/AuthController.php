@@ -65,4 +65,36 @@ class AuthController {
     Flash::set('success', 'Compte créé avec succès. Vous pouvez maintenant vous connecter.');
     Flight::redirect('/');
   }
+
+    /** Affiche le formulaire de connexion. */
+  public static function showLogin() {
+    if (Auth::user()) {          // déjà connecté : rien à faire ici
+      Flight::redirect('/');
+      return;
+    }
+    Flight::render('auth/login', ['email' => '', 'error' => ''], 'content');
+    Flight::render('layout', ['title' => 'Connexion']);
+  }
+
+  public static function postLogin() {
+    $req      = Flight::request();
+    $email    = trim((string)$req->data->email);
+    $password = (string)$req->data->password;
+
+    $repo = new UserRepository(Flight::db());
+    $user = $repo->findByEmail($email);
+
+    if (!$user || !password_verify($password, $user['password_hash'])) {
+      Flight::render('auth/login', [
+        'email' => $email,
+        'error' => 'Email ou mot de passe incorrect.',
+      ], 'content');
+      Flight::render('layout', ['title' => 'Connexion']);
+      return;
+    }
+
+    Auth::login($user);
+    Flash::set('success', 'Bienvenue, ' . $user['prenom'] . ' !');
+    Flight::redirect('/');
+  }
 }
