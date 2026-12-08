@@ -1,26 +1,28 @@
 <?php
 
-/**
- * VERSION PROVISOIRE : le membre 2 la remplacera à l'étape 7.
- * Le membre 1 peut déjà appeler ces fonctions : elles ne bloquent rien pour l'instant.
- */
 class Auth
 {
-    /** Renvoie l'utilisateur connecté (tableau) ou null. */
-    public static function user(): ?array
+    public static function login(array $user): void
     {
-        // TODO membre 2 : lire l'utilisateur dans $_SESSION
-        return null;
+
+        session_regenerate_id(true);
+
+        $_SESSION['user'] = [
+            'id'     => (int)$user['id'],
+            'nom'    => $user['nom'],
+            'prenom' => $user['prenom'],
+            'email'  => $user['email'],
+            'role'   => $user['role'],
+        ];
     }
 
-    /**
-     * Bloque l'accès si l'utilisateur n'a pas un des rôles donnés.
-     * Exemple : Auth::requireRole(['gerant', 'admin']);
-     * Rôles possibles : 'vendeur', 'gerant', 'admin'.
-     */
+    public static function user(): ?array
+    {
+        return $_SESSION['user'] ?? null;
+    }
+
     public static function requireRole(array $roles): void
     {
-        // TODO membre 2 : rediriger vers /login si non connecté,
-        // afficher une page 403 si le rôle ne fait pas partie de $roles.
+        // TODO : sera écrit dans features/roles.
     }
 }

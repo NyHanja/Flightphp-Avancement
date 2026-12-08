@@ -17,4 +17,11 @@ class UserRepository {
     $st->execute([(string)$nom, (string)$prenom, (string)$email, (string)$hash, (string)$telephone]);
     return $this->pdo->lastInsertId();
   }
+
+  public function findByEmail($email) {
+    $st = $this->pdo->prepare("SELECT * FROM users WHERE email = ? LIMIT 1");
+    $st->execute([(string)$email]);
+    $user = $st->fetch();
+    return $user ?: null;
+  }
 }
