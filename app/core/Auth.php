@@ -16,6 +16,12 @@ class Auth
         ];
     }
 
+    public static function logout(): void
+    {
+        $_SESSION = [];
+        session_regenerate_id(true);
+    }
+
     public static function user(): ?array
     {
         return $_SESSION['user'] ?? null;

@@ -97,4 +97,10 @@ class AuthController {
     Flash::set('success', 'Bienvenue, ' . $user['prenom'] . ' !');
     Flight::redirect('/login');
   }
+
+  public static function logout() {
+    Auth::logout();
+    Flash::set('success', 'Vous êtes déconnecté.');
+    Flight::redirect('/login');
+  }
 }
