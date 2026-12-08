@@ -1,14 +1,21 @@
 <?php
-class Validator {
+class Validator
+{
 
-  public static function normalizeTelephone($tel) {
+  public static function normalizeTelephone($tel)
+  {
     return preg_replace('/\s+/', '', trim((string)$tel));
   }
 
-  public static function validateRegister(array $input, UserRepository $repo = null) {
+  public static function validateRegister(array $input, ?UserRepository $repo = null)
+  {
     $errors = [
-      'nom' => '', 'prenom' => '', 'email' => '',
-      'password' => '', 'confirm_password' => '', 'telephone' => ''
+      'nom' => '',
+      'prenom' => '',
+      'email' => '',
+      'password' => '',
+      'confirm_password' => '',
+      'telephone' => ''
     ];
 
     $values = [
@@ -45,7 +52,12 @@ class Validator {
     }
 
     $ok = true;
-    foreach ($errors as $m) { if ($m !== '') { $ok = false; break; } }
+    foreach ($errors as $m) {
+      if ($m !== '') {
+        $ok = false;
+        break;
+      }
+    }
 
     return ['ok' => $ok, 'errors' => $errors, 'values' => $values];
   }

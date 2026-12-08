@@ -1,28 +1,16 @@
 <?php
-require_once __DIR__ . '/config.php';
 
-// Flight::register('db', 'PDO', array(
-//     "mysql:host=" . DB_HOST . ";dbname=" . DB_NAME . ";charset=" . DB_CHARSET,
-//     DB_USER,
-//     DB_PASS,
-//     array(
-//         PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-//         PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC
-//     )
-// ));
+// Mode développement : affiche le détail des erreurs (à mettre à false pour le rendu final).
+Flight::set('flight.debug', true);
+Flight::set('flight.log_errors', true);
 
-Flight::register('db', 'PDO', [
-    'mysql:host=127.0.0.1;dbname=tp_validation;charset=utf8', // TCP, pas socket
-    'root', 
-    '', 
-    [
-        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC
-    ]
+// Base SQLite : Flight::db() renvoie la connexion unique créée par Db::get().
+Flight::map('db', function () {
+    return Db::get();
+});
 
-]);
-
-
+// Dossier des vues
 Flight::set('flight.views.path', __DIR__ . '/views');
 
+// Routes
 require_once __DIR__ . '/routes.php';

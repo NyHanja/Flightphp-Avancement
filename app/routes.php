@@ -1,13 +1,11 @@
 <?php
-require_once __DIR__ . '/controllers/AuthController.php';
-require_once __DIR__ . '/services/Validator.php';
-require_once __DIR__ . '/services/UserService.php';
-require_once __DIR__ . '/repositories/UserRepository.php';
 
+// Page d'accueil (commune)
 Flight::route('GET /', function () {
-    Flight::redirect('/register');
+    Flight::render('home', [], 'content');
+    Flight::render('layout', ['title' => 'Accueil']);
 });
 
-Flight::route('GET /register', ['AuthController', 'showRegister']);
-Flight::route('POST /register', ['AuthController', 'postRegister']);
-Flight::route('POST /api/validate/register', ['AuthController', 'validateRegisterAjax']);
+// Routes de chaque membre : chacun ne modifie que son fichier.
+require_once __DIR__ . '/../routes/auth.php';     // membre 2
+require_once __DIR__ . '/../routes/clients.php';  // membre 1
