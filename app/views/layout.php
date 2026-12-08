@@ -6,27 +6,39 @@ $user  = Auth::user();
 ?>
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= e($title ?? 'Papeterie') ?> · Papeterie</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
 </head>
-
 <body class="bg-light">
-    <nav class="navbar navbar-dark bg-dark mb-4">
+    <nav class="navbar navbar-expand-md navbar-dark bg-dark mb-4">
         <div class="container">
             <a class="navbar-brand" href="/">Papeterie</a>
 
+            <?php if ($user): ?>
+                <ul class="navbar-nav me-auto">
+                    <?php if (Auth::hasRole(['gerant', 'admin'])): ?>
+                        <li class="nav-item"><a class="nav-link" href="/dashboard">Tableau de bord</a></li>
+                    <?php endif; ?>
+                    <li class="nav-item"><a class="nav-link" href="/clients">Clients</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/products">Articles</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/orders">Commandes</a></li>
+                    <?php if (Auth::hasRole(['admin'])): ?>
+                        <li class="nav-item"><a class="nav-link" href="/users">Comptes</a></li>
+                    <?php endif; ?>
+                </ul>
+            <?php endif; ?>
+
             <div class="d-flex align-items-center gap-3">
-                <form method="post" action="/logout" class="m-0">
-                    <button type="submit" class="btn btn-outline-light btn-sm">Déconnexion</button>
-                </form>
                 <?php if ($user): ?>
                     <span class="navbar-text text-white">
                         <?= e($user['prenom'] . ' ' . $user['nom']) ?> (<?= e($user['role']) ?>)
                     </span>
+                    <form method="post" action="/logout" class="m-0">
+                        <button type="submit" class="btn btn-outline-light btn-sm">Déconnexion</button>
+                    </form>
                 <?php else: ?>
                     <a class="nav-link text-white" href="/login">Connexion</a>
                     <a class="nav-link text-white" href="/register">Inscription</a>
@@ -45,5 +57,4 @@ $user  = Auth::user();
         <?= $content ?>
     </main>
 </body>
-
 </html>

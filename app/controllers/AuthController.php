@@ -26,6 +26,7 @@ class AuthController {
   }
 
   public static function showRegister() {
+      Auth::requireGuest();
     self::renderRegister(self::emptyForm());
   }
 
@@ -49,6 +50,7 @@ class AuthController {
   }
 
   public static function postRegister() {
+    Auth::requireGuest();
     $repo  = new UserRepository(Flight::db());
     $svc   = new UserService($repo);
     $input = self::readInput();
@@ -68,15 +70,13 @@ class AuthController {
 
     /** Affiche le formulaire de connexion. */
   public static function showLogin() {
-    if (Auth::user()) {          // déjà connecté : rien à faire ici
-      Flight::redirect('/');
-      return;
-    }
+    Auth::requireGuest();
     Flight::render('auth/login', ['email' => '', 'error' => ''], 'content');
     Flight::render('layout', ['title' => 'Connexion']);
   }
 
   public static function postLogin() {
+    Auth::requireGuest();
     $req      = Flight::request();
     $email    = trim((string)$req->data->email);
     $password = (string)$req->data->password;
