@@ -11,9 +11,11 @@ $user  = Auth::user();
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= e($title ?? 'Papeterie') ?> · Papeterie</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/css/app.css">
+    <script src="/js/app.js" defer></script>
 </head>
-<body class="bg-light">
-    <nav class="navbar navbar-expand-md navbar-dark bg-dark mb-4">
+<body>
+    <nav class="navbar navbar-expand-md navbar-dark navbar-pap mb-4">
         <div class="container">
             <a class="navbar-brand" href="/">Papeterie</a>
 
@@ -48,9 +50,11 @@ $user  = Auth::user();
     </nav>
 
     <main class="container">
-        <?php if ($flash): ?>
-            <div class="alert alert-<?= $flash['type'] === 'success' ? 'success' : 'danger' ?>">
-                <?= e($flash['message']) ?>
+        <?php if ($flash): $ok = $flash['type'] === 'success'; ?>
+            <div class="alert alert-<?= $ok ? 'success' : 'danger' ?> d-flex align-items-center gap-2"
+                 role="<?= $ok ? 'status' : 'alert' ?>">
+                <span aria-hidden="true"><?= $ok ? '✔' : '✖' ?></span>
+                <span><strong><?= $ok ? 'Succès :' : 'Erreur :' ?></strong> <?= e($flash['message']) ?></span>
             </div>
         <?php endif; ?>
 

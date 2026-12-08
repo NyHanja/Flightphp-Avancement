@@ -81,6 +81,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (data.ok) {
         setStatus("success", "Validation OK ✅ Envoi en cours...");
+        form.querySelector('button[type="submit"]').disabled = true;
         form.submit();
       } else {
         setStatus("danger", "Veuillez corriger les erreurs.");
