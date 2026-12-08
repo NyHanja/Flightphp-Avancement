@@ -95,6 +95,6 @@ class AuthController {
 
     Auth::login($user);
     Flash::set('success', 'Bienvenue, ' . $user['prenom'] . ' !');
-    Flight::redirect('/');
+    Flight::redirect('/login');
   }
 }
