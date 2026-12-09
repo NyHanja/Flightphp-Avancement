@@ -24,4 +24,38 @@ class UserRepository {
     $user = $st->fetch();
     return $user ?: null;
   }
+
+  public function search(ListQuery $q): array {
+    $where  = [];
+    $params = [];
+
+    if ($q->search !== '') {
+      $where[] = '(nom LIKE :s OR prenom LIKE :s OR email LIKE :s)';
+      $params['s'] = '%' . $q->search . '%';
+    }
+    if ($q->filter('role') !== null) {
+      $where[] = 'role = :role';
+      $params['role'] = $q->filter('role');
+    }
+    $sqlWhere = $where ? 'WHERE ' . implode(' AND ', $where) : '';
+
+    $st = $this->pdo->prepare("SELECT COUNT(*) FROM users $sqlWhere");
+    $st->execute($params);
+    $total = (int)$st->fetchColumn();
+
+    $st = $this->pdo->prepare(
+      "SELECT id, nom, prenom, email, telephone, role, created_at
+       FROM users $sqlWhere
+       ORDER BY {$q->orderBy()}
+       LIMIT :limit OFFSET :offset"
+    );
+    foreach ($params as $key => $value) {
+      $st->bindValue($key, $value);
+    }
+    $st->bindValue('limit', $q->limit(), PDO::PARAM_INT);
+    $st->bindValue('offset', $q->offset(), PDO::PARAM_INT);
+    $st->execute();
+
+    return ['rows' => $st->fetchAll(), 'total' => $total];
+  }
 }
