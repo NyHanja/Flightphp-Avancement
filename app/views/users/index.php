@@ -37,7 +37,9 @@
     <table class="table table-striped align-middle bg-white">
       <thead>
         <tr>
-          <th><?= $q->sortLink('nom', 'Nom') ?></th>
+          <th><?= $q->sortLink('date', 'Créé le') ?></th>
+          <th>Changer le rôle</th>
+        </tr>
           <th>Prénom</th>
           <th><?= $q->sortLink('email', 'Email') ?></th>
           <th><?= $q->sortLink('role', 'Rôle') ?></th>
@@ -52,6 +54,24 @@
             <td><?= e($u['email']) ?></td>
             <td><?= e($u['role']) ?></td>
             <td><?= e($u['created_at']) ?></td>
+            <td>
+              <?php if ((int)$u['id'] === Auth::user()['id']): ?>
+                <span class="text-muted">(vous)</span>
+              <?php else: ?>
+                <form method="post" action="/users/<?= (int)$u['id'] ?>/role" class="d-flex gap-2 m-0">
+                  <?= csrf_field() ?>
+                  <input type="hidden" name="back" value="<?= e($q->url()) ?>">
+                  <label class="visually-hidden" for="role-<?= (int)$u['id'] ?>">Nouveau rôle</label>
+                  <select id="role-<?= (int)$u['id'] ?>" name="role" class="form-select form-select-sm">
+                    <?php foreach ($roles as $role): ?>
+                      <option value="<?= e($role) ?>" <?= $u['role'] === $role ? 'selected' : '' ?>><?= e($role) ?></option>
+                    <?php endforeach; ?>
+                  </select>
+                  <button type="submit" class="btn btn-outline-secondary btn-sm">Changer</button>
+                </form>
+              <?php endif; ?>
+            </td>
+          </tr>
           </tr>
         <?php endforeach; ?>
       </tbody>
