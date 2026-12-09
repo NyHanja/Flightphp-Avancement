@@ -58,4 +58,38 @@ class UserRepository {
 
     return ['rows' => $st->fetchAll(), 'total' => $total];
   }
+
+    /** Un utilisateur sans son mot de passe haché, ou null. */
+  public function findById(int $id) {
+    $st = $this->pdo->prepare("SELECT id, nom, prenom, email, telephone, role, created_at FROM users WHERE id = ?");
+    $st->execute([$id]);
+    $user = $st->fetch();
+    return $user ?: null;
+  }
+
+  /** Le mot de passe haché d'un utilisateur (seulement pour password_verify). */
+  public function getPasswordHash(int $id): string {
+    $st = $this->pdo->prepare("SELECT password_hash FROM users WHERE id = ?");
+    $st->execute([$id]);
+    return (string)$st->fetchColumn();
+  }
+
+  /** Vrai si l'email appartient déjà à un AUTRE utilisateur. */
+  public function emailUsedByOther(string $email, int $id): bool {
+    $st = $this->pdo->prepare("SELECT 1 FROM users WHERE email = ? AND id <> ? LIMIT 1");
+    $st->execute([$email, $id]);
+    return (bool)$st->fetchColumn();
+  }
+
+  /** Met à jour le profil : seulement ces 4 colonnes, jamais le rôle. */
+  public function updateProfile(int $id, array $values): void {
+    $st = $this->pdo->prepare("UPDATE users SET nom = ?, prenom = ?, email = ?, telephone = ? WHERE id = ?");
+    $st->execute([$values['nom'], $values['prenom'], $values['email'], $values['telephone'], $id]);
+  }
+
+  /** Enregistre un nouveau mot de passe (déjà haché). */
+  public function updatePassword(int $id, string $hash): void {
+    $st = $this->pdo->prepare("UPDATE users SET password_hash = ? WHERE id = ?");
+    $st->execute([$hash, $id]);
+  }
 }

@@ -35,9 +35,9 @@ $user  = Auth::user();
 
             <div class="d-flex align-items-center gap-3">
                 <?php if ($user): ?>
-                    <span class="navbar-text text-white">
+                    <a class="navbar-text text-white text-decoration-none" href="/profile" title="Mon profil">
                         <?= e($user['prenom'] . ' ' . $user['nom']) ?> (<?= e($user['role']) ?>)
-                    </span>
+                    </a>
                     <form method="post" action="/logout" class="m-0">
                         <?= csrf_field() ?>
                         <button type="submit" class="btn btn-outline-light btn-sm">Déconnexion</button>
