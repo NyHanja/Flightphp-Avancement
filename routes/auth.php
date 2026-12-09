@@ -21,3 +21,7 @@ Flight::route('GET /test-connecte', function () {
 });
 
 Flight::route('GET /users', ['UserController', 'index']);
+
+Flight::route('GET /profile', ['ProfileController', 'show']);
+Flight::route('POST /profile', ['ProfileController', 'updateInfo']);
+Flight::route('POST /profile/password', ['ProfileController', 'updatePassword']);
