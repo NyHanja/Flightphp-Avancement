@@ -92,4 +92,10 @@ class UserRepository {
     $st = $this->pdo->prepare("UPDATE users SET password_hash = ? WHERE id = ?");
     $st->execute([$hash, $id]);
   }
+
+    /** Change le rôle d'un utilisateur (réservé à l'administrateur, vérifié dans le contrôleur). */
+  public function updateRole(int $id, string $role): void {
+    $st = $this->pdo->prepare("UPDATE users SET role = ? WHERE id = ?");
+    $st->execute([$role, $id]);
+  }
 }
