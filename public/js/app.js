@@ -18,3 +18,27 @@ window.addEventListener('pageshow', function () {
     delete button.dataset.label;
   });
 });
+
+// Recherche avec délai : le formulaire est envoyé 400 ms après la dernière frappe.
+document.querySelectorAll('input[data-search]').forEach(function (input) {
+  let timer;
+  input.addEventListener('input', function () {
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      input.form.requestSubmit();
+    }, 400);
+  });
+
+  // Après le rechargement, on remet le curseur à la fin du texte pour continuer à taper.
+  if (input.value !== '') {
+    input.focus();
+    input.setSelectionRange(input.value.length, input.value.length);
+  }
+});
+
+// Filtres : la liste se met à jour dès qu'on change la valeur.
+document.querySelectorAll('select[data-autosubmit]').forEach(function (select) {
+  select.addEventListener('change', function () {
+    select.form.requestSubmit();
+  });
+});
