@@ -23,3 +23,9 @@ function empty_state(string $message, ?string $url = null, ?string $label = null
     }
     return $html . '</div>';
 }
+
+/** Champ caché à mettre dans CHAQUE formulaire POST : <?= csrf_field() ?> */
+function csrf_field(): string
+{
+    return '<input type="hidden" name="_csrf" value="' . e(Csrf::token()) . '">';
+}
