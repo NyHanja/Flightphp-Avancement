@@ -37,13 +37,12 @@
     <table class="table table-striped align-middle bg-white">
       <thead>
         <tr>
-          <th><?= $q->sortLink('date', 'Créé le') ?></th>
-          <th>Changer le rôle</th>
-        </tr>
+          <th><?= $q->sortLink('nom', 'Nom') ?></th>
           <th>Prénom</th>
           <th><?= $q->sortLink('email', 'Email') ?></th>
           <th><?= $q->sortLink('role', 'Rôle') ?></th>
           <th><?= $q->sortLink('date', 'Créé le') ?></th>
+          <th>Changer le rôle</th>
         </tr>
       </thead>
       <tbody>
