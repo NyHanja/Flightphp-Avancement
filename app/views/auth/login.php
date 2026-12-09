@@ -11,6 +11,7 @@
         <?php endif; ?>
 
         <form method="post" action="/login">
+          <?= csrf_field() ?>
           <div class="mb-3">
             <label for="email" class="form-label">Email</label>
             <input id="email" name="email" type="email" class="form-control" value="<?= e($email) ?>" required autofocus>

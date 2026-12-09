@@ -39,6 +39,7 @@ $user  = Auth::user();
                         <?= e($user['prenom'] . ' ' . $user['nom']) ?> (<?= e($user['role']) ?>)
                     </span>
                     <form method="post" action="/logout" class="m-0">
+                        <?= csrf_field() ?>
                         <button type="submit" class="btn btn-outline-light btn-sm">Déconnexion</button>
                     </form>
                 <?php else: ?>
