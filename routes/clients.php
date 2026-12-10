@@ -1,10 +1,7 @@
 <?php
 
 declare(strict_types=1);
-
-// Liste des clients avec pagination côté serveur (LIMIT / OFFSET)
 Flight::route('GET /clients', function (): void {
-    // À adapter selon les libellés exacts de rôles convenus avec le membre 2
    Auth::requireRole(['vendeur', 'gerant', 'admin']);
 
     $pdo = Db::get();
@@ -15,7 +12,6 @@ Flight::route('GET /clients', function (): void {
     ]);
     $page = is_int($page) ? $page : 1;
 
-    // Nombre total de clients actifs (non supprimés logiquement)
     $countStmt = $pdo->query('SELECT COUNT(*) FROM customers WHERE deleted_at IS NULL');
     $totalItems = (int) $countStmt->fetchColumn();
     $totalPages = max(1, (int) ceil($totalItems / $perPage));
@@ -40,14 +36,12 @@ Flight::route('GET /clients', function (): void {
 
     $flash = class_exists('Flash') ? Flash::get() : null;
 
-    // Exemple d'envoi des données à votre vue
     Flight::set('clients', $clients);
     Flight::set('page', $page);
     Flight::set('totalPages', $totalPages);
     Flight::set('totalItems', $totalItems);
     Flight::set('flash', $flash);
 
-    // Remplacez par votre appel de vue / layout.php existant
     Flight::render('users/index');
 });
 
