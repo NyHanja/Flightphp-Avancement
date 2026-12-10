@@ -15,19 +15,15 @@ Flight::map('notFound', function (): void {
     $path = parse_url($rawUri, PHP_URL_PATH);
     $cleanPath = is_string($path) ? $path : '';
 
-    // Si le projet est dans un sous-dossier, Flight::request()->url gère déjà le chemin relatif à la base
     Flight::set('title', '404 — Page introuvable');
     Flight::set('path', $cleanPath);
 
-    // Rendu selon le mécanisme de vue de votre projet :
-    // Cas A : si vous utilisez layout.php avec une variable/zone de contenu :
     if (is_file(dirname(__DIR__) . '/app/views/errors/404.php') && is_file(dirname(__DIR__) . '/app/views/layout.php')) {
         Flight::render('errors/404', ['path' => $cleanPath], 'content');
         Flight::halt(404, Flight::view()->fetch('layout', ['title' => '404 — Page introuvable']));
         return;
     }
 
-    // Cas B : rendu direct de la vue 404 avec code HTTP 404
     Flight::response()->status(404);
     Flight::render('errors/404', ['path' => $cleanPath]);
 });
