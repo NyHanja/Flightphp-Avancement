@@ -5,13 +5,13 @@ declare(strict_types=1);
 /** @var array<int, array<string, mixed>> $customers */
 /** @var array<int, array<string, mixed>> $products */
 /** @var int $customerId */
-/** @var array<int, array{product_id: int, quantity: int}> $lines */
+/** @var array<int, array{product_id: int, quantite: int}> $lines */
 /** @var array<string, mixed> $errors */
 
 $customers = $customers ?? [];
 $products = $products ?? [];
 $customerId = (int) ($customerId ?? 0);
-$lines = $lines !== [] ? $lines : [['product_id' => 0, 'quantity' => 1]];
+$lines = $lines !== [] ? $lines : [['product_id' => 0, 'quantite' => 1]];
 $errors = $errors ?? [];
 $lineErrors = $errors['lines'] ?? [];
 
@@ -88,7 +88,7 @@ foreach ($products as $p) {
                 <?php foreach ($lines as $line): ?>
                     <?php
                     $selectedProdId = (int) ($line['product_id'] ?? 0);
-                    $qty = max(1, (int) ($line['quantity'] ?? 1));
+                    $qty = max(1, (int) ($line['quantite'] ?? 1));
                     $subTotal = ($priceMap[$selectedProdId] ?? 0) * $qty;
                     ?>
                     <tr class="order-line-row">
@@ -113,7 +113,7 @@ foreach ($products as $p) {
                         <td>
                             <input
                                 type="number"
-                                name="quantity[]"
+                                name="quantite[]"
                                 min="1"
                                 step="1"
                                 required

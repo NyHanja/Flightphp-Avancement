@@ -15,7 +15,7 @@ final class OrderController
             'products'  => $repo->activeProducts(),
             'customerId' => 0,
             'lines'     => [
-                ['product_id' => 0, 'quantity' => 1],
+                ['product_id' => 0, 'quantite' => 1],
             ],
             'errors'    => [],
         ], 'content');
@@ -38,7 +38,7 @@ final class OrderController
         $customerId = ctype_digit($rawCustomerId) ? (int) $rawCustomerId : 0;
 
         $rawProductIds = isset($input['product_id']) && is_array($input['product_id']) ? $input['product_id'] : [];
-        $rawQuantities = isset($input['quantity']) && is_array($input['quantity']) ? $input['quantity'] : [];
+        $rawQuantities = isset($input['quantite']) && is_array($input['quantite']) ? $input['quantite'] : [];
 
         $lines = [];
         $errors = [];
@@ -71,13 +71,13 @@ final class OrderController
 
             $lines[] = [
                 'product_id' => $prodId,
-                'quantity'   => $qty > 0 ? $qty : 1,
+                'quantite'   => $qty > 0 ? $qty : 1,
             ];
         }
 
         if ($lines === []) {
             $errors['lines'][] = 'Ajoutez au moins un article avec une quantité supérieure à 0.';
-            $lines[] = ['product_id' => 0, 'quantity' => 1];
+            $lines[] = ['product_id' => 0, 'quantite' => 1];
         }
 
         if ($errors !== []) {

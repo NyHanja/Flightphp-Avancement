@@ -60,7 +60,7 @@ final class OrderRepository
     /**
      * Crée une commande en brouillon (`draft`) avec ses lignes et calcule le total côté serveur.
      *
-     * @param array<int, array{product_id: int, quantity: int}> $lines
+     * @param array<int, array{product_id: int, quantite: int}> $lines
      */
     public function createWithLines(int $customerId, int $userId, array $lines): int
     {
@@ -86,14 +86,14 @@ final class OrderRepository
                 }
 
                 $unitPrice = (int) $product['prix'];
-                $quantity = (int) $line['quantity'];
-                $lineTotal = $unitPrice * $quantity;
+                $quantite = (int) $line['quantite'];
+                $lineTotal = $unitPrice * $quantite;
                 $total += $lineTotal;
 
                 $resolvedLines[] = [
                     'product_id' => (int) $product['id'],
-                    'quantity'   => $quantity,
-                    'unit_price' => $unitPrice,
+                    'quantite'   => $quantite,
+                    'prix_unitaire' => $unitPrice,
                 ];
             }
 
@@ -111,16 +111,16 @@ final class OrderRepository
             $orderId = (int) $this->pdo->lastInsertId();
 
             $lineStmt = $this->pdo->prepare(
-                'INSERT INTO order_lines (order_id, product_id, quantity, unit_price)
-                 VALUES (:order_id, :product_id, :quantity, :unit_price)'
+                'INSERT INTO order_lines (order_id, product_id, quantite, prix_unitaire)
+                 VALUES (:order_id, :product_id, :quantite, :prix_unitaire)'
             );
 
             foreach ($resolvedLines as $resolved) {
                 $lineStmt->execute([
                     ':order_id'   => $orderId,
                     ':product_id' => $resolved['product_id'],
-                    ':quantity'   => $resolved['quantity'],
-                    ':unit_price' => $resolved['unit_price'],
+                    ':quantite'   => $resolved['quantite'],
+                    ':prix_unitaire' => $resolved['prix_unitaire'],
                 ]);
             }
 
