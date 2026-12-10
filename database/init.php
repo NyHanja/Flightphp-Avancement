@@ -40,4 +40,7 @@ if (is_file($seedPath)) {
     $pdo->exec($seedSql);
 }
 
+// Migrations (modifications ajoutées après coup au schéma).
+require __DIR__ . '/migrate.php';
+
 echo "Base SQLite initialisée avec succès : {$dbPath}\n";
