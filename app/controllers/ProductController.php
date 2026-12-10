@@ -36,4 +36,32 @@ final class ProductController
         ], 'content');
         Flight::render('layout', ['title' => 'Articles']);
     }
+
+    public static function show(string $id): void
+    {
+        Auth::requireRole(['vendeur', 'gerant', 'admin']);
+
+        $productId = (int) $id;
+        $repo = new ProductRepository(Flight::db());
+        $product = $repo->findById($productId);
+
+        if ($product === null) {
+            self::renderProductNotFound($productId);
+            return;
+        }
+
+        Flight::render('products/show', [
+            'product'  => $product,
+            'canWrite' => Auth::hasRole(['gerant', 'admin']),
+        ], 'content');
+        Flight::render('layout', ['title' => (string) $product['nom']]);
+    }
+
+    private static function renderProductNotFound(int $productId): void
+    {
+        $path = '/products/' . $productId;
+        Flight::response()->status(404);
+        Flight::render('errors/404', ['path' => $path], 'content');
+        Flight::render('layout', ['title' => '404 — Article introuvable']);
+    }
 }

@@ -69,4 +69,32 @@ final class ProductRepository
             'total' => $total,
         ];
     }
+
+    /**
+     * Retourne un produit actif avec le nom de sa catégorie, ou null s'il n'existe pas / est supprimé.
+     *
+     * @return array<string, mixed>|null
+     */
+    public function findById(int $id): ?array
+    {
+        $stmt = $this->pdo->prepare(
+            'SELECT
+                p.id,
+                p.category_id,
+                p.nom,
+                p.prix,
+                p.stock,
+                p.stock_min,
+                p.deleted_at,
+                c.nom AS categorie_nom
+             FROM products p
+             INNER JOIN categories c ON c.id = p.category_id
+             WHERE p.id = :id AND p.deleted_at IS NULL
+             LIMIT 1'
+        );
+        $stmt->execute([':id' => $id]);
+        $product = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        return $product ?: null;
+    }
 }
