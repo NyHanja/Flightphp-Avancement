@@ -36,4 +36,5 @@ require_once __DIR__ . '/core/Csrf.php';
 Csrf::check();
 
 // Routes
+Flight::path(dirname(__DIR__) . '/app/controllers');
 require_once __DIR__ . '/routes.php';
