@@ -14,6 +14,7 @@ require_once __DIR__ . '/helpers.php';
 Flight::set('flight.views.path', __DIR__ . '/views');
 
 // Sécurité : toute requête POST doit contenir le bon jeton CSRF.
+require_once __DIR__ . '/core/Csrf.php';
 Csrf::check();
 
 // Routes
