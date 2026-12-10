@@ -367,7 +367,7 @@ final class OrderController
                 self::renderForbidden();
                 return;
             }
-            if ($currentStatut === 'delivered') {
+            if ($currentStatut === 'delivered'|| $currentStatut === 'cancelled') {
                 if (class_exists('Flash')) {
                     Flash::set('error', 'Une commande déjà livrée ne peut pas être annulée.');
                 }

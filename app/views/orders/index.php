@@ -18,10 +18,10 @@ $selectedStatus = $q->filter('status') ?? '';
 $selectedDate = $q->filter('date') ?? '';
 
 $statusLabels = [
-    'draft'     => ['Brouillon', 'text-bg-secondary'],
-    'validated' => ['Validée', 'text-bg-primary'],
-    'delivered' => ['Livrée', 'text-bg-success'],
-    'cancelled' => ['Annulée', 'text-bg-danger'],
+    'draft'     => ['draft', 'text-bg-secondary'],
+    'validated' => ['validated', 'text-bg-primary'],
+    'delivered' => ['delivered', 'text-bg-success'],
+    'cancelled' => ['cancelled', 'text-bg-danger'],
 ];
 
 $fmtAr = static fn(int $amount): string => number_format($amount, 0, ',', ' ') . ' Ar';
