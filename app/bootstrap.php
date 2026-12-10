@@ -32,9 +32,10 @@ Flight::map('notFound', function (): void {
 Flight::set('flight.views.path', __DIR__ . '/views');
 
 // Sécurité : toute requête POST doit contenir le bon jeton CSRF.
-require_once __DIR__ . '/core/Csrf.php';
+Flight::path(dirname(__DIR__) . '/app/core');
 Csrf::check();
 
 // Routes
+Flight::path(dirname(__DIR__) . '/app/repositories');
 Flight::path(dirname(__DIR__) . '/app/controllers');
 require_once __DIR__ . '/routes.php';
