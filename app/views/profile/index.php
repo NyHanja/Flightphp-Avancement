@@ -1,6 +1,8 @@
 <?php
 // Page profil. Variables : $user (données en base), $values (saisie), $infoErrors, $pwdErrors.
 ?>
+
+<?= breadcrumb(['Accueil' => '/', 'Mon profil' => null]) ?>
 <h1 class="h3 mb-3">Mon profil</h1>
 
 <div class="row g-4">

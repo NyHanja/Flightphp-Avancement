@@ -1,6 +1,7 @@
 <?php
 // Liste des comptes. Variables : $q (ListQuery), $users, $total, $roles.
 ?>
+<?= breadcrumb(['Accueil' => '/', 'Comptes' => null]) ?>
 <h1 class="h3 mb-3">Comptes</h1>
 
 <form method="get" action="/users" class="row g-2 align-items-end mb-3" role="search">
