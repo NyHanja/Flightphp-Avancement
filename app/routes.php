@@ -10,3 +10,4 @@ Flight::route('GET /', function () {
 require_once __DIR__ . '/../routes/auth.php';     // membre 2
 require_once __DIR__ . '/../routes/clients.php';  // membre 1
 require_once __DIR__ . '/../routes/products.php';  // membre 1
+require_once __DIR__ . '/../routes/orders.php';  // membre 1
