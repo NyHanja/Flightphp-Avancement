@@ -29,3 +29,22 @@ function csrf_field(): string
 {
     return '<input type="hidden" name="_csrf" value="' . e(Csrf::token()) . '">';
 }
+
+/**
+ * Fil d'Ariane. Le dernier élément est la page actuelle (sans lien).
+ * Exemple : <?= breadcrumb(['Accueil' => '/', 'Clients' => '/clients', 'École Saint-Michel' => null]) ?>
+ */
+function breadcrumb(array $items): string
+{
+    $html = '<nav aria-label="Fil d\'Ariane"><ol class="breadcrumb">';
+    $last = array_key_last($items);
+
+    foreach ($items as $label => $url) {
+        if ($label === $last || $url === null) {
+            $html .= '<li class="breadcrumb-item active" aria-current="page">' . e($label) . '</li>';
+        } else {
+            $html .= '<li class="breadcrumb-item"><a href="' . e($url) . '">' . e($label) . '</a></li>';
+        }
+    }
+    return $html . '</ol></nav>';
+}
