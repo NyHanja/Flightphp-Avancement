@@ -4,6 +4,20 @@ declare(strict_types=1);
 
 final class ClientController
 {
+/**
+     * @param array<string, mixed> $data
+     */
+    private function renderPage(string $view, string $title, array $data = []): void
+    {
+        foreach ($data as $key => $value) {
+            Flight::set($key, $value);
+        }
+
+        Flight::set('title', $title);
+        Flight::render($view, $data, 'content');
+        Flight::render('layout', ['title' => $title]);
+    }
+
     public function index(): void
     {
         Auth::requireRole(['vendeur', 'gerant', 'admin']);
@@ -46,7 +60,12 @@ final class ClientController
         Flight::set('totalItems', $totalItems);
         Flight::set('flash', $flash);
 
-        Flight::render('clients/index');
+        $this->renderPage('clients/index', 'Clients', [
+            'clients' => $clients,
+            'page' => $page,
+            'totalPages' => $totalPages,
+            'totalItems' => $totalItems,
+        ]);
     }
 
     public function show(string $id): void
@@ -110,25 +129,32 @@ final class ClientController
         Flight::set('totalsByOrder', $totalsByOrder);
         Flight::set('flash', $flash);
 
-        Flight::render('clients/show');
+        $this->renderPage('clients/show', (string) $client['nom'], [
+            'client' => $client,
+            'orders' => $orders,
+            'linesByOrder' => $linesByOrder,
+            'totalsByOrder' => $totalsByOrder,
+        ]);
     }
 
     public function createForm(): void
     {
         Auth::requireRole(['vendeur', 'gerant', 'admin']);
 
-        Flight::set('client', [
+        $clientData = [
             'nom' => '',
             'telephone' => '',
             'email' => '',
             'adresse' => '',
             'type' => 'particulier',
-        ]);
-        Flight::set('errors', []);
-        Flight::set('isEdit', false);
-        Flight::set('flash', class_exists('Flash') ? Flash::get() : null);
+        ];
+        $errors = [];
 
-        Flight::render('clients/form');
+        $this->renderPage('clients/form', 'Nouveau client', [
+            'client' => $clientData,
+            'errors' => $errors,
+            'isEdit' => false,
+        ]);
     }
 
     public function store(): void
@@ -147,18 +173,19 @@ final class ClientController
                 Flash::set('error', 'Veuillez corriger les erreurs du formulaire.');
             }
 
-            Flight::set('client', [
+            $clientData = [
                 'nom' => $data['nom'] ?? '',
                 'telephone' => $data['telephone'] ?? '',
                 'email' => $data['email'] ?? '',
                 'adresse' => $data['adresse'] ?? '',
                 'type' => $data['type'] ?? 'particulier',
-            ]);
-            Flight::set('errors', $errors);
-            Flight::set('isEdit', false);
-            Flight::set('flash', class_exists('Flash') ? Flash::get() : null);
+            ];
 
-            Flight::render('clients/form');
+            $this->renderPage('clients/form', 'Nouveau client', [
+                'client' => $clientData,
+                'errors' => $errors,
+                'isEdit' => false,
+            ]);
             return;
         }
 
@@ -202,12 +229,11 @@ final class ClientController
             return;
         }
 
-        Flight::set('client', $client);
-        Flight::set('errors', []);
-        Flight::set('isEdit', true);
-        Flight::set('flash', class_exists('Flash') ? Flash::get() : null);
-
-        Flight::render('clients/form');
+        $this->renderPage('clients/form', 'Modifier le client', [
+            'client' => $client,
+            'errors' => [],
+            'isEdit' => true,
+        ]);
     }
 
     public function update(string $id): void
@@ -236,19 +262,20 @@ final class ClientController
                 Flash::set('error', 'Veuillez corriger les erreurs du formulaire.');
             }
 
-            Flight::set('client', [
+            $clientData = [
                 'id' => $clientId,
                 'nom' => $data['nom'] ?? '',
                 'telephone' => $data['telephone'] ?? '',
                 'email' => $data['email'] ?? '',
                 'adresse' => $data['adresse'] ?? '',
                 'type' => $data['type'] ?? 'particulier',
-            ]);
-            Flight::set('errors', $errors);
-            Flight::set('isEdit', true);
-            Flight::set('flash', class_exists('Flash') ? Flash::get() : null);
+            ];
 
-            Flight::render('clients/form');
+            $this->renderPage('clients/form', 'Modifier le client', [
+                'client' => $clientData,
+                'errors' => $errors,
+                'isEdit' => true,
+            ]);
             return;
         }
 
