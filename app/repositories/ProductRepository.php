@@ -71,8 +71,6 @@ final class ProductRepository
     }
 
     /**
-     * Retourne un produit actif avec le nom de sa catégorie, ou null s'il n'existe pas / est supprimé.
-     *
      * @return array<string, mixed>|null
      */
     public function findById(int $id): ?array
@@ -96,5 +94,69 @@ final class ProductRepository
         $product = $stmt->fetch(PDO::FETCH_ASSOC);
 
         return $product ?: null;
+    }
+
+    public function categoryExists(int $categoryId): bool
+    {
+        $stmt = $this->pdo->prepare('SELECT 1 FROM categories WHERE id = :id LIMIT 1');
+        $stmt->execute([':id' => $categoryId]);
+
+        return (bool) $stmt->fetchColumn();
+    }
+
+    /**
+     * @return array<int, array<string, mixed>>
+     */
+    public function allCategories(): array
+    {
+        $stmt = $this->pdo->query('SELECT id, nom FROM categories ORDER BY nom ASC, id ASC');
+
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    /**
+     * @param array{nom: string, category_id: int, prix: int, stock: int, stock_min: int} $data
+     */
+    public function create(array $data): int
+    {
+        $stmt = $this->pdo->prepare(
+            'INSERT INTO products (category_id, nom, prix, stock, stock_min, deleted_at)
+             VALUES (:category_id, :nom, :prix, :stock, :stock_min, NULL)'
+        );
+        $stmt->execute([
+            ':category_id' => $data['category_id'],
+            ':nom'         => $data['nom'],
+            ':prix'        => $data['prix'],
+            ':stock'       => $data['stock'],
+            ':stock_min'   => $data['stock_min'],
+        ]);
+
+        return (int) $this->pdo->lastInsertId();
+    }
+
+    /**
+     * @param array{nom: string, category_id: int, prix: int, stock: int, stock_min: int} $data
+     */
+    public function update(int $id, array $data): bool
+    {
+        $stmt = $this->pdo->prepare(
+            'UPDATE products
+             SET category_id = :category_id,
+                 nom = :nom,
+                 prix = :prix,
+                 stock = :stock,
+                 stock_min = :stock_min
+             WHERE id = :id AND deleted_at IS NULL'
+        );
+        $stmt->execute([
+            ':id'          => $id,
+            ':category_id' => $data['category_id'],
+            ':nom'         => $data['nom'],
+            ':prix'        => $data['prix'],
+            ':stock'       => $data['stock'],
+            ':stock_min'   => $data['stock_min'],
+        ]);
+
+        return $stmt->rowCount() > 0;
     }
 }
