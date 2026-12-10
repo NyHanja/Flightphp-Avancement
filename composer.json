@@ -11,6 +11,12 @@
     "classmap": [
       "app/"
     ]
+  },
+
+    "scripts": {
+    "db": "php database/init.php",
+    "migrate": "php database/migrate.php",
+    "serve": "php -S localhost:8080 -t public"
   }
 
   
