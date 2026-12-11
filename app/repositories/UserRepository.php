@@ -61,7 +61,7 @@ class UserRepository {
 
     /** Un utilisateur sans son mot de passe haché, ou null. */
   public function findById(int $id) {
-    $st = $this->pdo->prepare("SELECT id, nom, prenom, email, telephone, role, created_at FROM users WHERE id = ?");
+    $st = $this->pdo->prepare("SELECT id, nom, prenom, email, telephone, role, created_at, email_verified_at, pending_email FROM users WHERE id = ?");
     $st->execute([$id]);
     $user = $st->fetch();
     return $user ?: null;
@@ -97,5 +97,17 @@ class UserRepository {
   public function updateRole(int $id, string $role): void {
     $st = $this->pdo->prepare("UPDATE users SET role = ? WHERE id = ?");
     $st->execute([$role, $id]);
+  }
+
+    public function setPendingEmail(int $id, ?string $email): void {
+    $st = $this->pdo->prepare("UPDATE users SET pending_email = ? WHERE id = ?");
+    $st->execute([$email, $id]);
+  }
+
+  public function confirmEmail(int $id, string $email): void {
+    $st = $this->pdo->prepare(
+      "UPDATE users SET email = ?, email_verified_at = datetime('now'), pending_email = NULL WHERE id = ?"
+    );
+    $st->execute([$email, $id]);
   }
 }
