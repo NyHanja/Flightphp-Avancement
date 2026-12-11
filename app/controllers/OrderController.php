@@ -367,7 +367,7 @@ final class OrderController
                 self::renderForbidden();
                 return;
             }
-            if ($currentStatut === 'delivered'|| $currentStatut === 'cancelled') {
+            if ($currentStatut === 'delivered' || $currentStatut === 'cancelled') {
                 if (class_exists('Flash')) {
                     Flash::set('error', 'Une commande déjà livrée ne peut pas être annulée.');
                 }
@@ -391,6 +391,16 @@ final class OrderController
         }
 
         $repo->updateStatut($orderId, $nextStatut);
+
+        if (class_exists('Audit')) {
+            Audit::log(
+                'order_status_changed',
+                'order',
+                $orderId,
+                "statut: {$currentStatut} -> {$nextStatut}"
+            );
+        }
+
         if (class_exists('Flash')) {
             Flash::set('success', 'Statut de la commande mis à jour.');
         }
