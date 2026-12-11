@@ -8,13 +8,13 @@
 
 | Champ | Valeur |
 |---|---|
-| Membre 1 (user git) | … |
-| ETU 1 (numéro étudiant du membre 1) |NyHanja |
-| Membre 2 (user git) | … |
+| Membre 1 (user git) | Osamu95|
+| ETU 1 (numéro étudiant du membre 1) | ETU003902 |
+| Membre 2 (user git) | NyHanja |
 | ETU 2 (numéro étudiant du membre 2) | ETU004300 |
 | Contexte choisi (gargote, papeterie, autre) | papeterie |
-| Nom du projet | … |
-| Adresse du dépôt Git | … |
+| Nom du projet | Flightphp-Avancement |
+| Adresse du dépôt Git | https://github.com/NyHanja/Flightphp-Avancement |
 
 **Légende des statuts :** `À faire` · `En cours` · `Terminé` · `Bloqué`
 
