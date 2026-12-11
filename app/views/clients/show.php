@@ -20,9 +20,10 @@ $typeLabels = [
 ];
 
 $statutLabels = [
-    'en_cours' => 'En cours',
-    'livree' => 'Livrée',
-    'annulee' => 'Annulée',
+    'draft' => 'Brouillon',
+    'validated' => 'Validée',
+    'delivered' => 'Livrée',
+    'cancelled' => 'Annulée',
 ];
 
 $rawType = (string) ($client['type'] ?? '');
