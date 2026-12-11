@@ -44,6 +44,8 @@ $ar = fn(int $n) => number_format($n, 0, ',', ' ') . ' Ar';
   </div>
 </div>
 
+<?php if (is_file(__DIR__ . '/_alerts.php')) include __DIR__ . '/_alerts.php'; ?>
+
 <div class="card">
   <div class="card-header"><h2 class="h5 mb-0">Évolution du chiffre d'affaires · <?= e($label) ?></h2></div>
   <div class="card-body">
