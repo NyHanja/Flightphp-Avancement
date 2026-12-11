@@ -29,6 +29,9 @@ $user  = Auth::user();
                     <li class="nav-item"><a class="nav-link" href="/orders">Commandes</a></li>
                     <?php if (Auth::hasRole(['admin'])): ?>
                         <li class="nav-item"><a class="nav-link" href="/users">Comptes</a></li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/admin/journal">Journal</a>
+                        </li>
                     <?php endif; ?>
                 </ul>
             <?php endif; ?>
