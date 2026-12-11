@@ -27,3 +27,5 @@ Flight::route('POST /profile', ['ProfileController', 'updateInfo']);
 Flight::route('POST /profile/password', ['ProfileController', 'updatePassword']);
 
 Flight::route('POST /users/@id:[0-9]+/role', ['UserController', 'changeRole']);
+
+Flight::route('GET /dashboard', ['DashboardController', 'index']);
