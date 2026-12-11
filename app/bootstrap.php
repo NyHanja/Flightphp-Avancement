@@ -41,5 +41,7 @@ if (!$debug) {
 // Sécurité : toute requête POST doit contenir le bon jeton CSRF.
 Csrf::check();
 
+Auth::blockUnverifiedWrites();
+
 // Routes
 require_once __DIR__ . '/routes.php';
