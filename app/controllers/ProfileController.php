@@ -53,10 +53,22 @@ class ProfileController {
       return;
     }
 
+    $newEmail = $res['values']['email'];
+    $res['values']['email'] = $current['email'];
     $repo->updateProfile($id, $res['values']);
-    Auth::login($repo->findById($id));   // la session reprend le nouveau nom et le nouvel email
 
-    Flash::set('success', 'Vos informations ont été mises à jour.');
+    $message = 'Vos informations ont été mises à jour.';
+    if ($newEmail !== $current['email']) {
+      $repo->setPendingEmail($id, $newEmail);
+      if (EmailVerificationService::sendLink($id, $res['values']['prenom'], $newEmail)) {
+        $message .= ' Un lien de confirmation a été envoyé à ' . $newEmail . ' : votre adresse actuelle reste utilisée jusqu\'à la confirmation.';
+      } else {
+        $message .= ' Trop de demandes de confirmation : réessayez dans une heure.';
+      }
+    }
+
+    Auth::login($repo->findById($id));
+    Flash::set('success', $message);
     Flight::redirect('/profile');
   }
 

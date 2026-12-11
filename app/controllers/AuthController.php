@@ -49,8 +49,9 @@ class AuthController {
     }
   }
 
-  public static function postRegister() {
+    public static function postRegister() {
     Auth::requireGuest();
+
     $repo  = new UserRepository(Flight::db());
     $svc   = new UserService($repo);
     $input = self::readInput();
@@ -62,17 +63,11 @@ class AuthController {
       return;
     }
 
-    $svc->register($res['values'], (string)$input['password']);
+    $userId = (int)$svc->register($res['values'], (string)$input['password']);
+    EmailVerificationService::sendLink($userId, $res['values']['prenom'], $res['values']['email']);
 
-    Flash::set('success', 'Compte créé avec succès. Vous pouvez maintenant vous connecter.');
-    Flight::redirect('/');
-  }
-
-    /** Affiche le formulaire de connexion. */
-  public static function showLogin() {
-    Auth::requireGuest();
-    Flight::render('auth/login', ['email' => '', 'error' => ''], 'content');
-    Flight::render('layout', ['title' => 'Connexion']);
+    Flash::set('success', 'Compte créé. Un lien de confirmation a été envoyé à votre adresse e-mail. Vous pouvez maintenant vous connecter.');
+    Flight::redirect('/login');
   }
 
   public static function postLogin() {

@@ -34,6 +34,9 @@
             <label for="email" class="form-label">Email</label>
             <input id="email" name="email" type="email" class="form-control <?= cls_invalid($infoErrors, 'email') ?>" value="<?= e($values['email'] ?? '') ?>">
             <div class="invalid-feedback"><?= e($infoErrors['email'] ?? '') ?></div>
+            <?php if (!empty($user['pending_email'])): ?>
+              <div class="form-text">En attente de confirmation : <strong><?= e($user['pending_email']) ?></strong></div>
+            <?php endif; ?>
           </div>
 
           <div class="mb-3">
