@@ -22,6 +22,8 @@ Flight::set('flight.views.path', __DIR__ . '/views');
 Flight::path(dirname(__DIR__) . '/app/core');
 Flight::path(dirname(__DIR__) . '/app/repositories');
 Flight::path(dirname(__DIR__) . '/app/controllers');
+Flight::path(dirname(__DIR__) . '/app/services');
+
 
 // Page 404 aux couleurs de la charte (adresse inexistante, ou Flight::notFound() dans un contrôleur).
 Flight::map('notFound', function () {
