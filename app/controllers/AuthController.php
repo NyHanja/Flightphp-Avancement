@@ -91,6 +91,8 @@ class AuthController {
       ], 'content');
       Flight::render('layout', ['title' => 'Connexion']);
       return;
+
+      Audit::log('login_failed', 'user', $user ? (int)$user['id'] : null, 'email saisi : ' . $email);
     }
 
     Auth::login($user);
