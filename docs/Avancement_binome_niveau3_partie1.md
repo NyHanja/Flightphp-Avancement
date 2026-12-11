@@ -76,14 +76,16 @@
 
 | Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 |---|---|---|---|
-| Champ de suivi de la vérification (par exemple `email_verified_at`) | [ ] | … | … |
-| Lien de vérification envoyé à l'inscription | [ ] | … | … |
-| Renvoi possible du lien | [ ] | … | … |
-| Accès limité tant que l'adresse n'est pas vérifiée | [ ] | … | … |
-| Changement d'adresse : nouvelle adresse vérifiée avant remplacement | [ ] | … | … |
-| Ancienne adresse conservée jusqu'à la confirmation | [ ] | … | … |
+| Champ de suivi de la vérification (par exemple `email_verified_at`) | [x] | 11/12/2026 | ETU 2 |
+| Lien de vérification envoyé à l'inscription | [X] | 11/12/2026 | ETU 2 |
+| Renvoi possible du lien | [X] | 11/12/2026 | ETU 2 |
+| Accès limité tant que l'adresse n'est pas vérifiée | [X] | 11/12/2026 | ETU 2 |
+| Changement d'adresse : nouvelle adresse vérifiée avant remplacement | [X] | 11/12/2026 | ETU 2 |
+| Ancienne adresse conservée jusqu'à la confirmation | [X] | 11/12/2026 | ETU 2 |
 
 **Règle retenue pour l'accès avant vérification (fonctions bloquées ou non) et justification :**
+
+Un compte non vérifié peut se connecter et consulter les pages, mais toute création ou modification (requêtes POST) est bloquée, sauf la déconnexion, le profil (pour corriger une adresse mal saisie) et la vérification elle-même. Un bandeau propose de renvoyer le lien. Ainsi, une personne qui s'inscrit avec l'adresse de quelqu'un d'autre ne peut rien faire dans l'application, mais un utilisateur honnête peut tout voir en attendant de confirmer. Le blocage est fait une seule fois, avant toutes les routes, pour qu'aucune route ne l'oublie.
 
 …
 
@@ -163,6 +165,7 @@ Une ligne par usage significatif (génération de code, correction d'erreur, exp
 |---|---|---|---|---|
 | Phase 0 | Claude | Migration commune (vérification de l'e-mail, jetons de réinitialisation, journal, historique des statuts) et version provisoire de la classe Audit | Migration testée : tables créées, comptes existants marqués vérifiés, relance ignorée, clé étrangère vérifiée | Journal conservé si un compte est supprimé (ON DELETE SET NULL) |
 | Mot de passe oublié | Claude | Demande de lien, jeton haché valable 30 minutes et à usage unique, limite de 3 demandes par heure, page de nouveau mot de passe | Tests : adresse inconnue, limite, lien réutilisé, lien expiré, jeton absent de la base en clair, connexion avec le nouveau mot de passe | Adresse du site prise dans la configuration plutôt que dans la requête, pour éviter un lien piégé |
+| Vérification de l'e-mail | Claude | Lien de vérification à l'inscription, renvoi limité, modifications bloquées avant vérification, changement d'adresse confirmé avant remplacement | Tests : action bloquée puis permise, lien réutilisé et expiré refusés, ancienne adresse utilisable jusqu'à la confirmation, ancien lien invalidé, adresse prise entre-temps refusée | Anciens liens invalidés à chaque nouvel envoi, sinon un vieux lien pouvait confirmer une adresse abandonnée |
 
 **Un exemple où la réponse de l'IA était fausse ou inadaptée, et la façon de le repérer :**
 
