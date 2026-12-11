@@ -34,3 +34,7 @@ Flight::route('GET /forgot-password', ['PasswordResetController', 'showForgot'])
 Flight::route('POST /forgot-password', ['PasswordResetController', 'postForgot']);
 Flight::route('GET /reset-password/@token:[a-f0-9]{64}', ['PasswordResetController', 'showReset']);
 Flight::route('POST /reset-password/@token:[a-f0-9]{64}', ['PasswordResetController', 'postReset']);
+
+Flight::route('GET /verify-email/@token:[a-f0-9]{64}', ['EmailVerificationController', 'show']);
+Flight::route('POST /verify-email/@token:[a-f0-9]{64}', ['EmailVerificationController', 'confirm']);
+Flight::route('POST /verify-email/resend', ['EmailVerificationController', 'resend']);
