@@ -49,23 +49,26 @@
 
 | Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 |---|---|---|---|
-| Page de demande de réinitialisation | [ ] | … | … |
-| Jeton aléatoire stocké avec une date d'expiration | [ ] | … | … |
-| Lien de réinitialisation envoyé (envoi réel ou simulé) | [ ] | … | … |
-| Page de saisie du nouveau mot de passe | [ ] | … | … |
-| Jeton à usage unique, invalidé après emploi | [ ] | … | … |
-| Message identique que le compte existe ou non | [ ] | … | … |
-| Limite du nombre de demandes par adresse ou par période | [ ] | … | … |
+| Page de demande de réinitialisation | [x] | 11/12/2026 | ETU 2 |
+| Jeton aléatoire stocké avec une date d'expiration | [X] | 11/12/2026 | ETU 2 |
+| Lien de réinitialisation envoyé (envoi réel ou simulé) | [X] | 11/12/2026 | ETU 2 |
+| Page de saisie du nouveau mot de passe | [X] | 11/12/2026 | ETU 2 |
+| Jeton à usage unique, invalidé après emploi | [X] | 11/12/2026 | ETU 2 |
+| Message identique que le compte existe ou non | [X] | 11/12/2026 | ETU 2 |
+| Limite du nombre de demandes par adresse ou par période | [X] | 11/12/2026 | ETU 2 |
 
 **Choix à justifier :**
 
-- Durée de validité du jeton et raison de ce choix : …
-- Jeton stocké en clair ou haché, avec la raison : …
-- Envoi réel d'e-mail ou envoi simulé (fichier de log, outil de test) : …
+- Durée de validité du jeton et raison de ce choix : 30 minutes. C'est assez long pour lire l'e-mail et changer son mot de passe, et assez court pour limiter le risque si le lien est vu ou volé.
+- Jeton stocké en clair ou haché, avec la raison : haché. Si la base est volée, les empreintes ne permettent pas de reconstituer les liens.
+- Envoi réel d'e-mail ou envoi simulé (fichier de log, outil de test) : envoi simulé, dans le fichier storage/mail.log (classe Mailer)
 
 **Explication en 3 lignes : pourquoi le jeton doit expirer et ne servir qu'une fois :**
 
-…
+
+1. Le lien donne le droit de changer le mot de passe sans connaître l'ancien : c'est l'équivalent d'une clé.
+2. S'il n'expirait pas, un lien oublié dans une boîte e-mail ou dans l'historique resterait utilisable des mois plus tard par quelqu'un d'autre.
+3. S'il servait plusieurs fois, une personne qui le récupère après coup pourrait changer à nouveau le mot de passe et prendre le compte.
 
 ---
 
@@ -130,10 +133,10 @@
 
 | Test | Résultat attendu | Résultat constaté |
 |---|---|---|
-| Jeton de réinitialisation expiré | Refusé avec un message clair | … |
-| Jeton de réinitialisation déjà utilisé | Refusé | … |
-| Demande de réinitialisation pour une adresse inconnue | Même message que pour une adresse connue | … |
-| Plusieurs demandes rapprochées | Limite appliquée | … |
+| Jeton de réinitialisation expiré | Refusé avec un message clair | Refusé : page « Lien expiré ou déjà utilisé » avec un bouton pour demander un nouveau lien |
+| Jeton de réinitialisation déjà utilisé | Refusé | Refusé : même page ; tous les jetons du compte sont invalidés après le changement |
+| Demande de réinitialisation pour une adresse inconnue | Même message que pour une adresse connue | Même message affiché, aucun e-mail écrit dans storage/mail.log |
+| Plusieurs demandes rapprochées | Limite appliquée | 5 demandes envoyées : seulement 3 e-mails écrits, le même message affiché (la limite ne révèle pas si l'adresse existe) |
 | Accès au journal avec un compte non administrateur | Refus (403) | … |
 | Changement de statut non autorisé par un utilisateur | Refus | … |
 
@@ -159,10 +162,11 @@ Une ligne par usage significatif (génération de code, correction d'erreur, exp
 | Étape | Outil utilisé | Demande faite (résumée) | Vérification effectuée | Modifications apportées au résultat |
 |---|---|---|---|---|
 | Phase 0 | Claude | Migration commune (vérification de l'e-mail, jetons de réinitialisation, journal, historique des statuts) et version provisoire de la classe Audit | Migration testée : tables créées, comptes existants marqués vérifiés, relance ignorée, clé étrangère vérifiée | Journal conservé si un compte est supprimé (ON DELETE SET NULL) |
+| Mot de passe oublié | Claude | Demande de lien, jeton haché valable 30 minutes et à usage unique, limite de 3 demandes par heure, page de nouveau mot de passe | Tests : adresse inconnue, limite, lien réutilisé, lien expiré, jeton absent de la base en clair, connexion avec le nouveau mot de passe | Adresse du site prise dans la configuration plutôt que dans la requête, pour éviter un lien piégé |
 
 **Un exemple où la réponse de l'IA était fausse ou inadaptée, et la façon de le repérer :**
 
-…
+Pour la classe Mailer, la première version écrite à partir des indices testait `if (!$dir)` : la variable contient toujours un texte, donc le dossier n'était jamais créé. En testant l'envoi, l'erreur est apparue (fichier introuvable). La correction utilise `is_dir()`, qui vérifie le dossier sur le disque.
 
 ---
 
