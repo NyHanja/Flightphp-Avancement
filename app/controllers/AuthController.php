@@ -26,7 +26,7 @@ class AuthController {
   }
 
   public static function showRegister() {
-      Auth::requireGuest();
+    Auth::requireGuest();
     self::renderRegister(self::emptyForm());
   }
 
@@ -49,7 +49,7 @@ class AuthController {
     }
   }
 
-    public static function postRegister() {
+  public static function postRegister() {
     Auth::requireGuest();
 
     $repo  = new UserRepository(Flight::db());
@@ -70,8 +70,15 @@ class AuthController {
     Flight::redirect('/login');
   }
 
+  public static function showLogin() {
+    Auth::requireGuest();
+    Flight::render('auth/login', ['email' => '', 'error' => ''], 'content');
+    Flight::render('layout', ['title' => 'Connexion']);
+  }
+
   public static function postLogin() {
     Auth::requireGuest();
+
     $req      = Flight::request();
     $email    = trim((string)$req->data->email);
     $password = (string)$req->data->password;
@@ -80,19 +87,18 @@ class AuthController {
     $user = $repo->findByEmail($email);
 
     if (!$user || !password_verify($password, $user['password_hash'])) {
+      Audit::log('login_failed', 'user', $user ? (int)$user['id'] : null, 'email saisi : ' . $email);
       Flight::render('auth/login', [
         'email' => $email,
         'error' => 'Email ou mot de passe incorrect.',
       ], 'content');
       Flight::render('layout', ['title' => 'Connexion']);
       return;
-
-      Audit::log('login_failed', 'user', $user ? (int)$user['id'] : null, 'email saisi : ' . $email);
     }
 
     Auth::login($user);
     Flash::set('success', 'Bienvenue, ' . $user['prenom'] . ' !');
-    Flight::redirect('/login');
+    Flight::redirect('/');
   }
 
   public static function logout() {
