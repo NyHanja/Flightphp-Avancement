@@ -29,3 +29,8 @@ Flight::route('POST /profile/password', ['ProfileController', 'updatePassword'])
 Flight::route('POST /users/@id:[0-9]+/role', ['UserController', 'changeRole']);
 
 Flight::route('GET /dashboard', ['DashboardController', 'index']);
+
+Flight::route('GET /forgot-password', ['PasswordResetController', 'showForgot']);
+Flight::route('POST /forgot-password', ['PasswordResetController', 'postForgot']);
+Flight::route('GET /reset-password/@token:[a-f0-9]{64}', ['PasswordResetController', 'showReset']);
+Flight::route('POST /reset-password/@token:[a-f0-9]{64}', ['PasswordResetController', 'postReset']);

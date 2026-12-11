@@ -20,8 +20,11 @@
           <div class="mb-3">
             <label for="password" class="form-label">Mot de passe</label>
             <input id="password" name="password" type="password" class="form-control" required>
+            
           </div>
 
+          <p class="text-end small"><a href="/forgot-password">Mot de passe oublié ?</a></p>
+          
           <button class="btn btn-primary w-100" type="submit">Se connecter</button>
         </form>
 
