@@ -51,6 +51,15 @@ $user  = Auth::user();
     </nav>
 
     <main class="container">
+        <?php if ($user && !$user['email_verified']): ?>
+            <div class="alert alert-warning d-flex flex-wrap align-items-center justify-content-between gap-2" role="status">
+                <span><strong>Adresse e-mail non confirmée :</strong> ouvrez le lien reçu par e-mail pour pouvoir créer ou modifier des données.</span>
+                <form method="post" action="/verify-email/resend" class="m-0">
+                    <?= csrf_field() ?>
+                    <button type="submit" class="btn btn-sm btn-outline-secondary">Renvoyer le lien</button>
+                </form>
+            </div>
+        <?php endif; ?>
         <?php if ($flash): $ok = $flash['type'] === 'success'; ?>
             <div class="alert alert-<?= $ok ? 'success' : 'danger' ?> d-flex align-items-center gap-2"
                  role="<?= $ok ? 'status' : 'alert' ?>">
