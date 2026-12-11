@@ -39,8 +39,8 @@ $buildUrl = static function (array $overrides = []) use ($currentAction, $curren
 <div class="container py-4">
     <?php if (function_exists('breadcrumb')): ?>
         <?= breadcrumb([
-            ['label' => 'Accueil', 'url' => '/'],
-            ['label' => 'Journal des actions'],
+            'Accueil' => '/',
+            'Journal des actions' => null,
         ]) ?>
     <?php endif; ?>
 
