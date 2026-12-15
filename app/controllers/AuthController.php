@@ -97,7 +97,8 @@ class AuthController {
     }
 
     Auth::login($user);
-    Flash::set('success', 'Bienvenue, ' . $user['prenom'] . ' !');
+    Preferences::load((int)$user['id']);
+    Flash::set('info', t('Bienvenue') . ', ' . $user['prenom'] . ' !');
     Flight::redirect('/');
   }
 
