@@ -6,6 +6,7 @@
         <p class="text-muted">Saisissez votre adresse e-mail : nous vous enverrons un lien pour choisir un nouveau mot de passe.</p>
         <form method="post" action="/forgot-password">
           <?= csrf_field() ?>
+          <?= idempotency_field() ?>
           <div class="mb-3">
             <label for="email" class="form-label">Email</label>
             <input id="email" name="email" type="email" class="form-control" value="<?= e($email) ?>" required autofocus>

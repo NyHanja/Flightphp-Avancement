@@ -17,6 +17,7 @@
 
         <form method="post" action="/profile" novalidate>
           <?= csrf_field() ?>
+          <?= idempotency_field() ?>
 
           <div class="mb-3">
             <label for="nom" class="form-label">Nom</label>
@@ -64,6 +65,7 @@
       <div class="card-body">
         <form method="post" action="/profile/password" novalidate>
           <?= csrf_field() ?>
+          <?= idempotency_field() ?>
 
           <div class="mb-3">
             <label for="current_password" class="form-label">Mot de passe actuel</label>

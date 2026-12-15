@@ -9,6 +9,7 @@
 
         <form id="registerForm" method="post" action="/register" novalidate>
           <?= csrf_field() ?>
+          <?= idempotency_field() ?>
           <div id="formStatus" class="alert d-none"></div>
 
           <div class="mb-3">
