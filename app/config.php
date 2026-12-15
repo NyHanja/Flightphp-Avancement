@@ -1,6 +1,5 @@
 <?php
-define('DB_HOST', 'localhost');
-define('DB_NAME', 'tp_validation');
-define('DB_USER', 'root');
-define('DB_PASS', '');
-define('DB_CHARSET', 'utf8mb4');
+return [
+    'db_path' => __DIR__ . '/../database/papeterie.sqlite',
+    'app_url' => 'http://localhost:8080',
+];

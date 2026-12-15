@@ -1,10 +1,23 @@
 {
-  "require": {
-    "mikecao/flight": "^2.0"
-  },
+  
+    "name": "binome/papeterie",
+    "description": "Application de gestion d'une papeterie",
+    "require": {
+        "php": ">=8.1",
+        "flightphp/core": "^3.0"
+    },
+
   "autoload": {
     "classmap": [
       "app/"
     ]
+  },
+
+    "scripts": {
+    "db": "php database/init.php",
+    "migrate": "php database/migrate.php",
+    "serve": "php -S localhost:8080 -t public"
   }
+
+  
 }

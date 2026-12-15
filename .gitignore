@@ -1,0 +1,6 @@
+vendor/
+*.sqlite
+.idea/
+.vscode/
+composer.lock
+storage/

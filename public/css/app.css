@@ -1,0 +1,67 @@
+/* Charte graphique de la papeterie (complète Bootstrap). */
+
+:root {
+  --pap-primary: #1F3A6E;        /* bleu foncé : couleur principale */
+  --pap-primary-hover: #172C54;  /* bleu plus foncé : survol */
+  --pap-accent: #E8A33D;         /* orange crayon : couleur d'accent */
+  --pap-bg: #F8F9FA;             /* gris très clair : fond */
+}
+
+body {
+  font-size: 1rem;               /* 16 px */
+  background: var(--pap-bg);
+}
+
+/* Barre de navigation */
+.navbar-pap {
+  background: var(--pap-primary);
+}
+.navbar-pap .navbar-brand {
+  color: var(--pap-accent);
+  font-weight: 700;
+}
+
+/* Bouton principal aux couleurs de la charte */
+.btn-primary {
+  --bs-btn-bg: var(--pap-primary);
+  --bs-btn-border-color: var(--pap-primary);
+  --bs-btn-hover-bg: var(--pap-primary-hover);
+  --bs-btn-hover-border-color: var(--pap-primary-hover);
+  --bs-btn-active-bg: var(--pap-primary-hover);
+  --bs-btn-active-border-color: var(--pap-primary-hover);
+  --bs-btn-disabled-bg: var(--pap-primary);
+  --bs-btn-disabled-border-color: var(--pap-primary);
+}
+
+/* Zones cliquables confortables (44 px recommandés) */
+.btn,
+.form-control,
+.form-select {
+  min-height: 44px;
+}
+.btn-sm {
+  min-height: 32px;
+}
+
+/* Liens */
+a {
+  color: var(--pap-primary);
+}
+
+/* Contour visible pour la navigation au clavier */
+:focus-visible {
+  outline: 3px solid var(--pap-accent);
+  outline-offset: 2px;
+}
+
+/* État « liste vide » */
+.empty-state {
+  text-align: center;
+  padding: 3rem 1rem;
+  background: #fff;
+  border: 2px dashed #CED4DA;
+  border-radius: 0.5rem;
+}
+.empty-state-icon {
+  font-size: 2.5rem;
+}
