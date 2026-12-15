@@ -92,11 +92,11 @@
 
 | Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 |---|---|---|---|
-| Table des préférences (par exemple `UserPreference`) ajoutée au schéma | [x] | 14/12/26 | ETU 2 |
-| Choix de la langue (au moins deux langues pour les libellés principaux) | [X] | 14/12/26 | ETU 2 |
-| Activation et désactivation des notifications | [X] | 14/12/26 | ETU 2 |
+| Table des préférences (par exemple `UserPreference`) ajoutée au schéma | [x] | 15/12/26 | ETU 2 |
+| Choix de la langue (au moins deux langues pour les libellés principaux) | [X] | 15/12/26 | ETU 2 |
+| Activation et désactivation des notifications | [X] | 15/12/26 | ETU 2 |
 | Préférences enregistrées côté serveur | [X] | 14/12/26 | ETU 2 |
-| Préférences retrouvées après déconnexion puis connexion depuis un autre navigateur | [X] | 14/12/26 | ETU 2 |
+| Préférences retrouvées après déconnexion puis connexion depuis un autre navigateur | [X] | 15/12/26 | ETU 2 |
 
 **Organisation retenue pour les textes traduits (fichiers de langue, tableau, autre) et justification :**
 
@@ -110,19 +110,20 @@ Un fichier PHP par langue (`app/lang/mg.php`) qui renvoie un tableau « texte fr
 
 | Fonction | Fait | Date | Réalisé par (ETU 1, ETU 2 ou les deux) |
 |---|---|---|---|
-| Message clair lorsqu'une requête échoue faute de réseau | [ ] | … | … |
-| Saisie du formulaire conservée après l'échec | [ ] | … | … |
-| Bouton pour réessayer | [ ] | … | … |
-| Détection de l'état en ligne ou hors ligne | [ ] | … | … |
-| Aucun doublon créé lorsque l'utilisateur réessaie | [ ] | … | … |
+| Message clair lorsqu'une requête échoue faute de réseau | [x] | 15/12/26 | ETU 2 |
+| Saisie du formulaire conservée après l'échec | [X] | 15/12/26 | ETU 2 |
+| Bouton pour réessayer | [X] | 15/12/26 | ETU 2 |
+| Détection de l'état en ligne ou hors ligne | [X] | 15/12/26 | ETU 2 |
+| Aucun doublon créé lorsque l'utilisateur réessaie | [X] | 15/12/26 | ETU 2 |
 
 **Méthode du test (par exemple coupure du réseau dans les outils du navigateur) et résultat :**
 
-…
+Outils du navigateur (F12, onglet Réseau, mode « Hors ligne ») : le bandeau « Vous êtes hors ligne » apparaît aussitôt ; à l'envoi d'un formulaire, un message clair avec un bouton « Réessayer » s'affiche et la saisie reste dans les champs. Après le retour du réseau, « Réessayer » enregistre une seule fois. Doublon testé en envoyant deux fois le même formulaire (même clé) depuis la console : une seule modification, et le message « Cette action a déjà été prise en compte ». 
 
 **Explication en 3 lignes : pourquoi un nouvel essai peut créer un doublon et comment l'éviter :**
-
-…
+1. La requête peut arriver au serveur et être traitée, mais la réponse se perdre en route : l'utilisateur croit à un échec et réessaie.
+2. Sans protection, le serveur reçoit deux fois la même demande et crée deux lignes identiques (deux commandes, deux clients).
+3. Chaque formulaire porte une clé unique (champ caché `_idem`) ; le serveur l'enregistre dans une colonne UNIQUE et refuse de traiter une seconde fois la même clé.
 
 ---
 
@@ -168,14 +169,14 @@ Une ligne par usage significatif (génération de code, correction d'erreur, exp
 | Étape | Outil utilisé | Demande faite (résumée) | Vérification effectuée | Modifications apportées au résultat |
 |---|---|---|---|---|
 | Préférences | Claude | Choix de la langue (français, malgache) avec la fonction t(), notifications, préférences enregistrées en base et chargées à la connexion | Tests : langue et notifications retrouvées depuis un autre navigateur, langue inventée refusée, identifiant ajouté au formulaire ignoré | Les notifications ne masquent que les messages d'information, jamais les succès ni les erreurs ; traductions malgaches relues par … |
+| Perte de connexion | Claude | Bandeau hors ligne, vérification du serveur avant l'envoi, message avec bouton Réessayer, clé d'idempotence contre les doublons | Tests dans un navigateur : mode hors ligne, serveur injoignable, réessai, même formulaire envoyé deux fois (une seule ligne créée) | Bouton désactivé après la construction des données envoyées (setTimeout), sinon sa valeur était perdue |
 
 **Un exemple où la réponse de l'IA était fausse ou inadaptée, et la façon de le repérer :**
-
-…
+Au niveau 2, le code fourni désactivait le bouton d'envoi pendant l'évènement « submit ». En testant la perte de connexion dans un navigateur, on a vu que la valeur du bouton (name et value) n'arrivait plus au serveur : un bouton désactivé est exclu des données envoyées. La correction repousse la désactivation juste après l'envoi avec setTimeout(…, 0). C'était important pour les boutons de changement de statut des commandes.
 
 **Une notion comprise grâce à l'IA et expliquée ici avec les mots du binôme :**
 
-…
+L'idempotence : une action est idempotente si la faire une ou plusieurs fois donne le même résultat. Un formulaire qui crée une commande ne l'est pas naturellement ; on le rend idempotent avec une clé unique par formulaire, que la base refuse d'enregistrer deux fois.
 
 ---
 
