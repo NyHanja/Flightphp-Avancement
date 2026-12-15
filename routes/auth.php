@@ -38,3 +38,6 @@ Flight::route('POST /reset-password/@token:[a-f0-9]{64}', ['PasswordResetControl
 Flight::route('GET /verify-email/@token:[a-f0-9]{64}', ['EmailVerificationController', 'show']);
 Flight::route('POST /verify-email/@token:[a-f0-9]{64}', ['EmailVerificationController', 'confirm']);
 Flight::route('POST /verify-email/resend', ['EmailVerificationController', 'resend']);
+
+Flight::route('GET /preferences', ['PreferenceController', 'show']);
+Flight::route('POST /preferences', ['PreferenceController', 'save']);
