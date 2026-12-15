@@ -49,13 +49,9 @@ function breadcrumb(array $items): string
     return $html . '</ol></nav>';
 }
 
-/**
- * VERSION PROVISOIRE (membre 2, étape 3) : traduction d'un texte.
- * La clé est le texte français lui-même : t('Clients') affiche « Clients ».
- */
 function t(string $text): string
 {
-    return $text;
+    return Lang::translate($text);
 }
 
 /**
