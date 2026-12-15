@@ -30,9 +30,10 @@ $fmtAr = static fn(int $amount): string => number_format($amount, 0, ',', ' ') .
 
 <?php if (function_exists('breadcrumb')): ?>
     <?= breadcrumb([
-        ['label' => 'Commandes', 'url' => '/orders'],
-        ['label' => 'Commande #' . $id],
-    ]) ?>
+    'Accueil' => '/',
+    'Commandes' => '/orders',
+    'Commande #' . (int) ($order['id'] ?? 0) => null,
+]) ?>
 <?php endif; ?>
 
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">

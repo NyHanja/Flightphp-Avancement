@@ -290,7 +290,7 @@ final class OrderController
             return;
         }
 
-        $repo->updateLineQuantity($orderId, $targetLineId, $qty);
+        $repo->updateLineQuantite($orderId, $targetLineId, $qty);
         if (class_exists('Flash')) {
             Flash::set('success', 'Quantité mise à jour et total recalculé.');
         }
@@ -367,7 +367,7 @@ final class OrderController
                 self::renderForbidden();
                 return;
             }
-            if ($currentStatut === 'delivered'|| $currentStatut === 'cancelled') {
+            if ($currentStatut === 'delivered' || $currentStatut === 'cancelled') {
                 if (class_exists('Flash')) {
                     Flash::set('error', 'Une commande déjà livrée ne peut pas être annulée.');
                 }
@@ -391,6 +391,18 @@ final class OrderController
         }
 
         $repo->updateStatut($orderId, $nextStatut);
+
+        Audit::log('order_status_changed', 'order', 1, 'test');
+
+        if (class_exists('Audit')) {
+            Audit::log(
+                'order_status_changed',
+                'order',
+                $orderId,
+                "statut: {$currentStatut} -> {$nextStatut}"
+            );
+        }
+
         if (class_exists('Flash')) {
             Flash::set('success', 'Statut de la commande mis à jour.');
         }
@@ -415,14 +427,14 @@ final class OrderController
 
     private static function renderOrderNotFound(string $path): void
     {
-        Flight::response()->statut(404);
+        Flight::response()->status(404);
         Flight::render('errors/404', ['path' => $path], 'content');
         Flight::render('layout', ['title' => '404 — Commande introuvable']);
     }
 
     private static function renderForbidden(): void
     {
-        Flight::response()->statut(403);
+        Flight::response()->status(403);
         if (file_exists(dirname(__DIR__) . '/views/errors/403.php')) {
             Flight::render('errors/403', [], 'content');
             Flight::render('layout', ['title' => '403 — Accès interdit']);
