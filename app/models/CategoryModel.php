@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-final class CategoryRepository
+final class CategoryModel
 {
     private PDO $pdo;
 

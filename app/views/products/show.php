@@ -22,8 +22,8 @@ $fmtAr = static fn(int $amount): string => number_format($amount, 0, ',', ' ') .
 <?php if (function_exists('breadcrumb')): ?>
   <?= breadcrumb([
     'Accueil' => '/',
-    'Commandes' => '/orders',
-    'Commande #' . (int) ($order['id'] ?? 0) => null,
+    'Articles' => '/products',
+    ($nom !== '' ? $nom : 'Article #' . $id) => null,
 ]) ?>
 <?php else: ?>
     <nav aria-label="Fil d'Ariane" class="mb-3">

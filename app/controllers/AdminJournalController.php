@@ -23,15 +23,15 @@ final class AdminJournalController
             $q->dir = 'desc';
         }
 
-        $repo = new AuditRepository(Flight::db());
-        $result = $repo->search($q);
+        $model = new AuditModel(Flight::db());
+        $result = $model->search($q);
 
         Flight::render('admin/journal', [
             'q'       => $q,
             'logs'    => $result['rows'],
             'total'   => $result['total'],
-            'actions' => $repo->distinctActions(),
-            'users'   => $repo->listUsers(),
+            'actions' => $model->distinctActions(),
+            'users'   => $model->listUsers(),
         ], 'content');
         Flight::render('layout', ['title' => 'Journal des actions']);
     }

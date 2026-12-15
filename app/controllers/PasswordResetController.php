@@ -13,8 +13,8 @@ class PasswordResetController {
     Auth::requireGuest();
 
     $email = trim((string)Flight::request()->data->email);
-    $users = new UserRepository(Flight::db());
-    $resets = new PasswordResetRepository(Flight::db());
+    $users = new UserModel(Flight::db());
+    $resets = new PasswordResetModel(Flight::db());
     $user = $users->findByEmail($email);
 
     if ($user && $resets->countLastHour((int)$user['id']) < self::MAX_PER_HOUR) {
@@ -41,7 +41,7 @@ class PasswordResetController {
 
   public static function showReset($token) {
     Auth::requireGuest();
-    $reset = (new PasswordResetRepository(Flight::db()))->findValid(hash('sha256', (string)$token));
+    $reset = (new PasswordResetModel(Flight::db()))->findValid(hash('sha256', (string)$token));
 
     if (!$reset) {
       self::render('auth/reset_invalid', [], 'Lien expiré');
@@ -52,7 +52,7 @@ class PasswordResetController {
 
   public static function postReset($token) {
     Auth::requireGuest();
-    $resets = new PasswordResetRepository(Flight::db());
+    $resets = new PasswordResetModel(Flight::db());
     $reset = $resets->findValid(hash('sha256', (string)$token));
 
     if (!$reset) {
@@ -74,7 +74,7 @@ class PasswordResetController {
     }
 
     $userId = (int)$reset['user_id'];
-    (new UserRepository(Flight::db()))->updatePassword($userId, password_hash($password, PASSWORD_DEFAULT));
+    (new UserModel(Flight::db()))->updatePassword($userId, password_hash($password, PASSWORD_DEFAULT));
     $resets->invalidateAll($userId);
     Audit::log('password_reset_done', 'user', $userId);
 

@@ -20,14 +20,14 @@ final class ProductController
             ['category']
         );
 
-        $repo = new ProductRepository($pdo);
-        $result = $repo->search($q);
+        $model = new ProductModel($pdo);
+        $result = $model->search($q);
 
         Flight::render('products/index', [
             'q'          => $q,
             'products'   => $result['rows'],
             'total'      => $result['total'],
-            'categories' => $repo->allCategories(),
+            'categories' => $model->allCategories(),
             'canWrite'   => Auth::hasRole(['gerant', 'admin']),
         ], 'content');
         Flight::render('layout', ['title' => 'Articles']);
@@ -38,8 +38,8 @@ final class ProductController
         Auth::requireRole(['vendeur', 'gerant', 'admin']);
 
         $productId = (int) $id;
-        $repo = new ProductRepository(Flight::db());
-        $product = $repo->findById($productId);
+        $model = new ProductModel(Flight::db());
+        $product = $model->findById($productId);
 
         if ($product === null) {
             self::renderNotFound($productId);
@@ -57,8 +57,8 @@ final class ProductController
     {
         Auth::requireRole(['gerant', 'admin']);
 
-        $repo = new ProductRepository(Flight::db());
-        $categories = $repo->allCategories();
+        $model = new ProductModel(Flight::db());
+        $categories = $model->allCategories();
         $defaultCategoryId = $categories !== [] ? (int) $categories[0]['id'] : 0;
 
         Flight::render('products/form', [
@@ -83,8 +83,8 @@ final class ProductController
             Csrf::check();
         }
 
-        $repo = new ProductRepository(Flight::db());
-        $validation = self::validateInput(self::postData(), $repo);
+        $model = new ProductModel(Flight::db());
+        $validation = self::validateInput(self::postData(), $model);
         $data = $validation['data'];
         $errors = $validation['errors'];
 
@@ -95,7 +95,7 @@ final class ProductController
 
             Flight::render('products/form', [
                 'product'    => $data,
-                'categories' => $repo->allCategories(),
+                'categories' => $model->allCategories(),
                 'errors'     => $errors,
                 'isEdit'     => false,
             ], 'content');
@@ -103,7 +103,7 @@ final class ProductController
             return;
         }
 
-        $newId = $repo->create($data);
+        $newId = $model->create($data);
 
         if (class_exists('Flash')) {
             Flash::set('success', "L'article a bien été créé.");
@@ -117,8 +117,8 @@ final class ProductController
         Auth::requireRole(['gerant', 'admin']);
 
         $productId = (int) $id;
-        $repo = new ProductRepository(Flight::db());
-        $product = $repo->findById($productId);
+        $model = new ProductModel(Flight::db());
+        $product = $model->findById($productId);
 
         if ($product === null) {
             self::renderNotFound($productId);
@@ -127,7 +127,7 @@ final class ProductController
 
         Flight::render('products/form', [
             'product'    => $product,
-            'categories' => $repo->allCategories(),
+            'categories' => $model->allCategories(),
             'errors'     => [],
             'isEdit'     => true,
         ], 'content');
@@ -142,15 +142,15 @@ final class ProductController
         }
 
         $productId = (int) $id;
-        $repo = new ProductRepository(Flight::db());
-        $existing = $repo->findById($productId);
+        $model = new ProductModel(Flight::db());
+        $existing = $model->findById($productId);
 
         if ($existing === null) {
             self::renderNotFound($productId);
             return;
         }
 
-        $validation = self::validateInput(self::postData(), $repo);
+        $validation = self::validateInput(self::postData(), $model);
         $data = $validation['data'];
         $errors = $validation['errors'];
 
@@ -161,7 +161,7 @@ final class ProductController
 
             Flight::render('products/form', [
                 'product'    => array_merge($data, ['id' => $productId]),
-                'categories' => $repo->allCategories(),
+                'categories' => $model->allCategories(),
                 'errors'     => $errors,
                 'isEdit'     => true,
             ], 'content');
@@ -169,7 +169,7 @@ final class ProductController
             return;
         }
 
-        $repo->update($productId, $data);
+        $model->update($productId, $data);
 
         if (class_exists('Flash')) {
             Flash::set('success', "L'article a bien été mis à jour.");
@@ -195,7 +195,7 @@ final class ProductController
      *   errors: array<string, string>
      * }
      */
-    private static function validateInput(array $input, ProductRepository $repo): array
+    private static function validateInput(array $input, ProductModel $model): array
     {
         $nom = trim((string) ($input['nom'] ?? ''));
         $rawCategory = trim((string) ($input['category_id'] ?? ''));
@@ -212,7 +212,7 @@ final class ProductController
         }
 
         $categoryId = ctype_digit($rawCategory) ? (int) $rawCategory : 0;
-        if ($categoryId <= 0 || !$repo->categoryExists($categoryId)) {
+        if ($categoryId <= 0 || !$model->categoryExists($categoryId)) {
             $errors['category_id'] = 'Veuillez sélectionner une catégorie existante.';
         }
 

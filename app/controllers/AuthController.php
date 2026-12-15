@@ -32,8 +32,8 @@ class AuthController {
 
   public static function validateRegisterAjax() {
     try {
-      $repo = new UserRepository(Flight::db());
-      $res = Validator::validateRegister(self::readInput(), $repo);
+      $model = new UserModel(Flight::db());
+      $res = UserModel::validateRegister(self::readInput(), $model);
 
       Flight::json([
         'ok' => $res['ok'],
@@ -52,19 +52,18 @@ class AuthController {
   public static function postRegister() {
     Auth::requireGuest();
 
-    $repo  = new UserRepository(Flight::db());
-    $svc   = new UserService($repo);
+    $model  = new UserModel(Flight::db());
     $input = self::readInput();
 
-    $res = Validator::validateRegister($input, $repo);
+    $res = UserModel::validateRegister($input, $model);
 
     if (!$res['ok']) {
       self::renderRegister(['values' => $res['values'], 'errors' => $res['errors']]);
       return;
     }
 
-    $userId = (int)$svc->register($res['values'], (string)$input['password']);
-    EmailVerificationService::sendLink($userId, $res['values']['prenom'], $res['values']['email']);
+    $userId = (int)$model->register($res['values'], (string)$input['password']);
+    EmailVerificationModel::sendLink($userId, $res['values']['prenom'], $res['values']['email']);
 
     Flash::set('success', 'Compte créé. Un lien de confirmation a été envoyé à votre adresse e-mail. Vous pouvez maintenant vous connecter.');
     Flight::redirect('/login');
@@ -83,8 +82,8 @@ class AuthController {
     $email    = trim((string)$req->data->email);
     $password = (string)$req->data->password;
 
-    $repo = new UserRepository(Flight::db());
-    $user = $repo->findByEmail($email);
+    $model = new UserModel(Flight::db());
+    $user = $model->findByEmail($email);
 
     if (!$user || !password_verify($password, $user['password_hash'])) {
       Audit::log('login_failed', 'user', $user ? (int)$user['id'] : null, 'email saisi : ' . $email);

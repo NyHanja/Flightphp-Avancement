@@ -8,10 +8,10 @@ final class CategoryController
     {
         Auth::requireRole(['vendeur', 'gerant', 'admin']);
 
-        $repo = new CategoryRepository(Flight::db());
+        $model = new CategoryModel(Flight::db());
 
         Flight::render('categories/index', [
-            'categories' => $repo->allWithProductCount(),
+            'categories' => $model->allWithProductCount(),
             'canWrite'   => Auth::hasRole(['gerant', 'admin']),
             'errors'     => [],
             'formNom'    => '',
@@ -26,19 +26,19 @@ final class CategoryController
             Csrf::check();
         }
 
-        $repo = new CategoryRepository(Flight::db());
+        $model = new CategoryModel(Flight::db());
         $raw = Flight::request()->data->getData();
         $input = is_array($raw) ? $raw : $_POST;
         $nom = trim((string) ($input['nom'] ?? ''));
 
-        $errors = self::validateName($nom, $repo, null);
+        $errors = self::validateName($nom, $model, null);
         if ($errors !== []) {
             if (class_exists('Flash')) {
                 Flash::set('error', 'Veuillez corriger le nom de la catégorie.');
             }
 
             Flight::render('categories/index', [
-                'categories' => $repo->allWithProductCount(),
+                'categories' => $model->allWithProductCount(),
                 'canWrite'   => true,
                 'errors'     => $errors,
                 'formNom'    => $nom,
@@ -47,7 +47,7 @@ final class CategoryController
             return;
         }
 
-        $repo->create($nom);
+        $model->create($nom);
 
         if (class_exists('Flash')) {
             Flash::set('success', 'La catégorie a bien été ajoutée.');
@@ -61,8 +61,8 @@ final class CategoryController
         Auth::requireRole(['gerant', 'admin']);
 
         $categoryId = (int) $id;
-        $repo = new CategoryRepository(Flight::db());
-        $category = $repo->findById($categoryId);
+        $model = new CategoryModel(Flight::db());
+        $category = $model->findById($categoryId);
 
         if ($category === null) {
             Flight::response()->status(404);
@@ -86,8 +86,8 @@ final class CategoryController
         }
 
         $categoryId = (int) $id;
-        $repo = new CategoryRepository(Flight::db());
-        $category = $repo->findById($categoryId);
+        $model = new CategoryModel(Flight::db());
+        $category = $model->findById($categoryId);
 
         if ($category === null) {
             Flight::response()->status(404);
@@ -100,7 +100,7 @@ final class CategoryController
         $input = is_array($raw) ? $raw : $_POST;
         $nom = trim((string) ($input['nom'] ?? ''));
 
-        $errors = self::validateName($nom, $repo, $categoryId);
+        $errors = self::validateName($nom, $model, $categoryId);
         if ($errors !== []) {
             if (class_exists('Flash')) {
                 Flash::set('error', 'Veuillez corriger le nom de la catégorie.');
@@ -114,7 +114,7 @@ final class CategoryController
             return;
         }
 
-        $repo->update($categoryId, $nom);
+        $model->update($categoryId, $nom);
 
         if (class_exists('Flash')) {
             Flash::set('success', 'La catégorie a bien été modifiée.');
@@ -126,7 +126,7 @@ final class CategoryController
     /**
      * @return array<string, string>
      */
-    private static function validateName(string $nom, CategoryRepository $repo, ?int $ignoreId): array
+    private static function validateName(string $nom, CategoryModel $model, ?int $ignoreId): array
     {
         if ($nom === '') {
             return ['nom' => 'Le nom de la catégorie est obligatoire.'];
@@ -134,7 +134,7 @@ final class CategoryController
         if (mb_strlen($nom) > 100) {
             return ['nom' => 'Le nom ne doit pas dépasser 100 caractères.'];
         }
-        if ($repo->nameExists($nom, $ignoreId)) {
+        if ($model->nameExists($nom, $ignoreId)) {
             return ['nom' => 'Une catégorie avec ce nom existe déjà.'];
         }
 

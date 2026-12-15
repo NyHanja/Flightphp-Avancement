@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-final class AuditRepository
+final class AuditModel
 {
     public function __construct(private readonly PDO $pdo)
     {

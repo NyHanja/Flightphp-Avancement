@@ -24,11 +24,10 @@ $titleHeading = $isEdit ? 'Modifier un article' : 'Nouvel article';
 ?>
 
 <?php if (function_exists('breadcrumb')): ?>
-    <?= breadcrumb([
-        ['label' => 'Articles', 'url' => '/products'],
-        $isEdit ? ['label' => $nom !== '' ? $nom : 'Article #' . $id, 'url' => '/products/' . $id] : null,
-        ['label' => $titleHeading],
-    ]) ?>
+    <?= breadcrumb($isEdit
+        ? ['Accueil' => '/', 'Articles' => '/products', ($nom !== '' ? $nom : 'Article #' . $id) => '/products/' . $id, $titleHeading => null]
+        : ['Accueil' => '/', 'Articles' => '/products', $titleHeading => null]
+    ) ?>
 <?php endif; ?>
 
 <h1 class="h3 mb-4"><?= e($titleHeading) ?></h1>

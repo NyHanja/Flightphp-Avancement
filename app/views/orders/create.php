@@ -25,7 +25,7 @@ foreach ($products as $p) {
     <?= breadcrumb([
     'Accueil' => '/',
     'Commandes' => '/orders',
-    'Commande #' . (int) ($order['id'] ?? 0) => null,
+    'Nouvelle commande' => null,
 ]) ?>
 <?php endif; ?>
 

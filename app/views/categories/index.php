@@ -15,8 +15,9 @@ $formNom = (string) ($formNom ?? '');
 
 <?php if (function_exists('breadcrumb')): ?>
     <?= breadcrumb([
-        ['label' => 'Articles', 'url' => '/products'],
-        ['label' => 'Catégories'],
+        'Accueil' => '/',
+        'Articles' => '/products',
+        'Catégories' => null,
     ]) ?>
 <?php endif; ?>
 

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-final class OrderHistoryRepository
+final class OrderHistoryModel
 {
     public function __construct(private readonly PDO $pdo)
     {

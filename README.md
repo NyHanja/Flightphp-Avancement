@@ -2,7 +2,7 @@
 
 ## Objectif
 - Formulaire d’inscription avec **validation AJAX** (endpoint JSON) + **soumission finale** (POST classique).
-- **Une seule source de vérité** des règles de validation côté serveur (`app/services/Validator.php`).
+- **Une seule source de vérité** des règles de validation côté serveur (méthodes de validation de `app/models/UserModel.php`).
 
 ## Prérequis
 - PHP 7.x
