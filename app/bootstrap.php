@@ -45,5 +45,7 @@ Csrf::check();
 
 Auth::blockUnverifiedWrites();
 
+Idempotency::check();
+
 // Routes
 require_once __DIR__ . '/routes.php';

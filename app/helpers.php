@@ -48,3 +48,13 @@ function breadcrumb(array $items): string
     }
     return $html . '</ol></nav>';
 }
+
+function t(string $text): string
+{
+    return Lang::translate($text);
+}
+
+function idempotency_field(): string
+{
+    return '<input type="hidden" name="_idem" value="' . Idempotency::newKey() . '">';
+}

@@ -5,6 +5,7 @@
       <div class="card-body">
         <form method="post" action="/reset-password/<?= e($token) ?>" novalidate>
           <?= csrf_field() ?>
+          <?= idempotency_field() ?>
           <div class="mb-3">
             <label for="password" class="form-label">Nouveau mot de passe</label>
             <input id="password" name="password" type="password" class="form-control <?= cls_invalid($errors, 'password') ?>" required autofocus>
