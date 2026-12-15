@@ -54,11 +54,7 @@ function t(string $text): string
     return Lang::translate($text);
 }
 
-/**
- * VERSION PROVISOIRE (membre 2, étape 4) : champ caché anti-doublon.
- * À placer dans chaque formulaire de création : <?= idempotency_field() ?>
- */
 function idempotency_field(): string
 {
-    return '';
+    return '<input type="hidden" name="_idem" value="' . Idempotency::newKey() . '">';
 }

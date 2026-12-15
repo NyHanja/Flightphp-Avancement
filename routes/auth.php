@@ -41,3 +41,7 @@ Flight::route('POST /verify-email/resend', ['EmailVerificationController', 'rese
 
 Flight::route('GET /preferences', ['PreferenceController', 'show']);
 Flight::route('POST /preferences', ['PreferenceController', 'save']);
+
+Flight::route('GET /ping', function () {
+    Flight::halt(204); //reponse correcte, sans contenu
+});
