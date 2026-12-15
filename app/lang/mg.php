@@ -22,4 +22,9 @@ return [
     'Adresse e-mail non confirmée :' => 'Mbola tsy voamarina ny adiresy mailaka :',
     'ouvrez le lien reçu par e-mail pour pouvoir créer ou modifier des données.' => 'sokafy ny rohy voaray tamin\'ny mailaka mba hahafahana mamorona na manova angona.',
     'Renvoyer le lien' => 'Alefaso indray ny rohy',
+    "Vous êtes hors ligne : les envois sont suspendus jusqu'au retour de la connexion." => 'Tsy misy fifandraisana : tsy alefa aloha ny angona mandra-piverin\'ny fifandraisana.',
+    'Envoi impossible : la connexion au serveur a échoué. Votre saisie est conservée.' => 'Tsy lasa ny fandefasana : tsy tafiditra tamin\'ny mpizara. Voatahiry ny zavatra nosoratanao.',
+    'Réessayer' => 'Andramo indray',
+    'Envoi en cours…' => 'Mandefa…',
+    'Cette action a déjà été prise en compte.' => 'Efa voaray io asa io.',
 ];

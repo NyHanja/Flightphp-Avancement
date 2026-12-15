@@ -17,7 +17,10 @@ $flashStyles = [
     <link rel="stylesheet" href="/css/app.css">
     <script src="/js/app.js" defer></script>
 </head>
-<body>
+<body data-msg-offline="<?= e(t("Vous êtes hors ligne : les envois sont suspendus jusqu'au retour de la connexion.")) ?>"
+      data-msg-failed="<?= e(t('Envoi impossible : la connexion au serveur a échoué. Votre saisie est conservée.')) ?>"
+      data-msg-retry="<?= e(t('Réessayer')) ?>"
+      data-msg-sending="<?= e(t('Envoi en cours…')) ?>">
     <nav class="navbar navbar-expand-md navbar-dark navbar-pap mb-4">
         <div class="container">
             <a class="navbar-brand" href="/">Papeterie</a>
