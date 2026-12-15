@@ -23,9 +23,10 @@ foreach ($products as $p) {
 
 <?php if (function_exists('breadcrumb')): ?>
     <?= breadcrumb([
-        ['label' => 'Commandes', 'url' => '/orders'],
-        ['label' => 'Nouvelle commande'],
-    ]) ?>
+    'Accueil' => '/',
+    'Commandes' => '/orders',
+    'Nouvelle commande' => null,
+]) ?>
 <?php endif; ?>
 
 <div class="d-flex justify-content-between align-items-center mb-4">

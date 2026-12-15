@@ -14,9 +14,10 @@ $nom = (string) ($category['nom'] ?? '');
 
 <?php if (function_exists('breadcrumb')): ?>
     <?= breadcrumb([
-        ['label' => 'Articles', 'url' => '/products'],
-        ['label' => 'Catégories', 'url' => '/categories'],
-        ['label' => 'Modifier'],
+        'Accueil' => '/',
+        'Articles' => '/products',
+        'Catégories' => '/categories',
+        'Modifier' => null,
     ]) ?>
 <?php endif; ?>
 

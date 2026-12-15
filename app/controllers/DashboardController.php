@@ -18,20 +18,20 @@ class DashboardController {
     }
     [$label, $days] = self::PERIODS[$periode];
 
-    $repo  = new DashboardRepository(Flight::db());
-    $start = $repo->startDate($days);
-    $sales = $repo->salesSince($start);
+    $model  = new DashboardModel(Flight::db());
+    $start = $model->startDate($days);
+    $sales = $model->salesSince($start);
 
     Flight::render('dashboard/index', [
       'periods'     => self::PERIODS,
       'periode'     => $periode,
       'label'       => $label,
       'start'       => $start,
-      'ordersToday' => $repo->ordersToday(),
-      'pending'     => $repo->pendingOrders(),
+      'ordersToday' => $model->ordersToday(),
+      'pending'     => $model->pendingOrders(),
       'ca'          => $sales['ca'],
       'nbSold'      => $sales['nb'],
-      'byDay'       => $repo->salesByDay($start),
+      'byDay'       => $model->salesByDay($start),
     ], 'content');
     Flight::render('layout', ['title' => 'Tableau de bord']);
   }

@@ -8,11 +8,11 @@ final class OrderController
     {
         Auth::requireRole(['vendeur', 'gerant', 'admin']);
 
-        $repo = new OrderRepository(Flight::db());
+        $model = new OrderModel(Flight::db());
 
         Flight::render('orders/create', [
-            'customers' => $repo->activeCustomers(),
-            'products'  => $repo->activeProducts(),
+            'customers' => $model->activeCustomers(),
+            'products'  => $model->activeProducts(),
             'customerId' => 0,
             'lines'     => [
                 ['product_id' => 0, 'quantite' => 1],
@@ -30,7 +30,7 @@ final class OrderController
         }
 
         $pdo = Flight::db();
-        $repo = new OrderRepository($pdo);
+        $model = new OrderModel($pdo);
         $raw = Flight::request()->data->getData();
         $input = is_array($raw) ? $raw : $_POST;
 
@@ -43,7 +43,7 @@ final class OrderController
         $lines = [];
         $errors = [];
 
-        if ($customerId <= 0 || !$repo->customerExists($customerId)) {
+        if ($customerId <= 0 || !$model->customerExists($customerId)) {
             $errors['customer_id'] = 'Veuillez sélectionner un client valide.';
         }
 
@@ -86,8 +86,8 @@ final class OrderController
             }
 
             Flight::render('orders/create', [
-                'customers'  => $repo->activeCustomers(),
-                'products'   => $repo->activeProducts(),
+                'customers'  => $model->activeCustomers(),
+                'products'   => $model->activeProducts(),
                 'customerId' => $customerId,
                 'lines'      => $lines,
                 'errors'     => $errors,
@@ -100,15 +100,15 @@ final class OrderController
         $userId = (int) ($user['id'] ?? 0);
 
         try {
-            $orderId = $repo->createWithLines($customerId, $userId, $lines);
+            $orderId = $model->createWithLines($customerId, $userId, $lines);
         } catch (Throwable $e) {
             if (class_exists('Flash')) {
                 Flash::set('error', "Impossible d'enregistrer la commande : " . $e->getMessage());
             }
 
             Flight::render('orders/create', [
-                'customers'  => $repo->activeCustomers(),
-                'products'   => $repo->activeProducts(),
+                'customers'  => $model->activeCustomers(),
+                'products'   => $model->activeProducts(),
                 'customerId' => $customerId,
                 'lines'      => $lines,
                 'errors'     => ['lines' => [$e->getMessage()]],
@@ -143,8 +143,8 @@ final class OrderController
             $q->dir = 'desc';
         }
 
-        $repo = new OrderRepository(Flight::db());
-        $result = $repo->search($q);
+        $model = new OrderModel(Flight::db());
+        $result = $model->search($q);
 
         Flight::render('orders/index', [
             'q'           => $q,
@@ -161,8 +161,8 @@ final class OrderController
         Auth::requireRole(['vendeur', 'gerant', 'admin']);
 
         $orderId = (int) $id;
-        $repo = new OrderRepository(Flight::db());
-        $order = $repo->findById($orderId);
+        $model = new OrderModel(Flight::db());
+        $order = $model->findById($orderId);
 
         if ($order === null) {
             self::renderOrderNotFound('/orders/' . $orderId);
@@ -176,8 +176,8 @@ final class OrderController
 
         Flight::render('orders/show', [
             'order'     => $order,
-            'lines'     => $repo->getLines($orderId),
-            'products'  => $repo->activeProducts(),
+            'lines'     => $model->getLines($orderId),
+            'products'  => $model->activeProducts(),
             'isManager' => Auth::hasRole(['gerant', 'admin']),
         ], 'content');
         Flight::render('layout', ['title' => 'Commande #' . $orderId]);
@@ -200,8 +200,8 @@ final class OrderController
         }
 
         $orderId = (int) $id;
-        $repo = new OrderRepository(Flight::db());
-        $order = $repo->findById($orderId);
+        $model = new OrderModel(Flight::db());
+        $order = $model->findById($orderId);
 
         if ($order === null) {
             self::renderOrderNotFound('/orders/' . $orderId . '/lines');
@@ -235,7 +235,7 @@ final class OrderController
         }
 
         try {
-            $repo->addLine($orderId, $prodId, $qty);
+            $model->addLine($orderId, $prodId, $qty);
             if (class_exists('Flash')) {
                 Flash::set('success', 'Ligne ajoutée et total recalculé.');
             }
@@ -257,8 +257,8 @@ final class OrderController
 
         $orderId = (int) $id;
         $targetLineId = (int) $lineId;
-        $repo = new OrderRepository(Flight::db());
-        $order = $repo->findById($orderId);
+        $model = new OrderModel(Flight::db());
+        $order = $model->findById($orderId);
 
         if ($order === null) {
             self::renderOrderNotFound('/orders/' . $orderId);
@@ -290,7 +290,7 @@ final class OrderController
             return;
         }
 
-        $repo->updateLineQuantite($orderId, $targetLineId, $qty);
+        $model->updateLineQuantite($orderId, $targetLineId, $qty);
         if (class_exists('Flash')) {
             Flash::set('success', 'Quantité mise à jour et total recalculé.');
         }
@@ -307,8 +307,8 @@ final class OrderController
 
         $orderId = (int) $id;
         $targetLineId = (int) $lineId;
-        $repo = new OrderRepository(Flight::db());
-        $order = $repo->findById($orderId);
+        $model = new OrderModel(Flight::db());
+        $order = $model->findById($orderId);
 
         if ($order === null) {
             self::renderOrderNotFound('/orders/' . $orderId);
@@ -328,7 +328,7 @@ final class OrderController
             return;
         }
 
-        $repo->deleteLine($orderId, $targetLineId);
+        $model->deleteLine($orderId, $targetLineId);
         if (class_exists('Flash')) {
             Flash::set('success', 'Ligne supprimée et total recalculé.');
         }
@@ -344,8 +344,8 @@ final class OrderController
         }
 
         $orderId = (int) $id;
-        $repo = new OrderRepository(Flight::db());
-        $order = $repo->findById($orderId);
+        $model = new OrderModel(Flight::db());
+        $order = $model->findById($orderId);
 
         if ($order === null) {
             self::renderOrderNotFound('/orders/' . $orderId . '/statut');
@@ -367,7 +367,7 @@ final class OrderController
                 self::renderForbidden();
                 return;
             }
-            if ($currentStatut === 'delivered'|| $currentStatut === 'cancelled') {
+            if ($currentStatut === 'delivered' || $currentStatut === 'cancelled') {
                 if (class_exists('Flash')) {
                     Flash::set('error', 'Une commande déjà livrée ne peut pas être annulée.');
                 }
@@ -390,7 +390,19 @@ final class OrderController
             }
         }
 
-        $repo->updateStatut($orderId, $nextStatut);
+        $model->updateStatut($orderId, $nextStatut);
+
+        Audit::log('order_status_changed', 'order', 1, 'test');
+
+        if (class_exists('Audit')) {
+            Audit::log(
+                'order_status_changed',
+                'order',
+                $orderId,
+                "statut: {$currentStatut} -> {$nextStatut}"
+            );
+        }
+
         if (class_exists('Flash')) {
             Flash::set('success', 'Statut de la commande mis à jour.');
         }

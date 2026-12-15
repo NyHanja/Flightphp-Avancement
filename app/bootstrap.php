@@ -18,10 +18,11 @@ require_once __DIR__ . '/helpers.php';
 // Dossier des vues
 Flight::set('flight.views.path', __DIR__ . '/views');
 
-// Chargement automatique des classes (core, repositories, controllers)
+// Chargement automatique des classes (core, models, controllers)
 Flight::path(dirname(__DIR__) . '/app/core');
-Flight::path(dirname(__DIR__) . '/app/repositories');
+Flight::path(dirname(__DIR__) . '/app/models');
 Flight::path(dirname(__DIR__) . '/app/controllers');
+
 
 // Page 404 aux couleurs de la charte (adresse inexistante, ou Flight::notFound() dans un contrôleur).
 Flight::map('notFound', function () {

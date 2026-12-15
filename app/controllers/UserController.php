@@ -10,8 +10,8 @@ class UserController {
       'nom',
       ['role']
     );
-    $repo   = new UserRepository(Flight::db());
-    $result = $repo->search($q);
+    $model   = new UserModel(Flight::db());
+    $result = $model->search($q);
 
     Flight::render('users/index', [
       'q'     => $q,
@@ -31,8 +31,8 @@ class UserController {
 
     $id   = (int)$id;
     $role = (string)Flight::request()->data->role;
-    $repo = new UserRepository(Flight::db());
-    $user = $repo->findById($id);
+    $model = new UserModel(Flight::db());
+    $user = $model->findById($id);
 
     // Retour vers la liste avec les mêmes filtres (seulement une adresse de /users).
     $back = (string)Flight::request()->data->back;
@@ -50,7 +50,7 @@ class UserController {
     } elseif (!in_array($role, self::ROLES, true)) {
       Flash::set('error', 'Ce rôle n\'existe pas.');
     } else {
-      $repo->updateRole($id, $role);
+      $model->updateRole($id, $role);
       Flash::set('success', 'Rôle de ' . $user['prenom'] . ' ' . $user['nom'] . ' changé en « ' . $role . ' ».');
     }
 

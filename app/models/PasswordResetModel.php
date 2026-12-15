@@ -1,5 +1,5 @@
 <?php
-class PasswordResetRepository {
+class PasswordResetModel {
   private $pdo;
   public function __construct(PDO $pdo) { $this->pdo = $pdo; }
 

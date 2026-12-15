@@ -5,7 +5,7 @@ class PreferenceController {
 
   public static function show() {
     Auth::requireRole(self::ROLES);
-    $prefs = (new PreferenceRepository(Flight::db()))->get(Auth::user()['id']);
+    $prefs = (new PreferenceModel(Flight::db()))->get(Auth::user()['id']);
 
     Flight::render('preferences/index', [
       'locales' => Lang::SUPPORTED,
@@ -25,7 +25,7 @@ class PreferenceController {
     $notifications = ((string)$data->notifications === '1') ? 1 : 0;
 
     $userId = Auth::user()['id'];
-    (new PreferenceRepository(Flight::db()))->save($userId, $locale, $notifications);
+    (new PreferenceModel(Flight::db()))->save($userId, $locale, $notifications);
     Preferences::load($userId);
 
     Flash::set('success', t('Vos préférences ont été enregistrées.'));

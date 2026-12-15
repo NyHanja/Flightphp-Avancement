@@ -21,19 +21,19 @@ $accounts = [
         'nom' => 'Vendeur Demo',
         'email' => 'vendeur@papeterie.local',
         'password' => 'Vendeur123!',
-        'role' => 'utilisateur', // ou 'vendeur' selon le libellé exact retenu dans schema.sql
+        'role' => 'vendeur', // ou 'vendeur' selon le libellé exact retenu dans schema.sql
     ],
     [
         'nom' => 'Gérant Demo',
         'email' => 'gerant@papeterie.local',
         'password' => 'Gerant123!',
-        'role' => 'gestionnaire', // ou 'gerant' selon schema.sql
+        'role' => 'gerant', // ou 'gerant' selon schema.sql
     ],
     [
         'nom' => 'Admin Demo',
         'email' => 'admin@papeterie.local',
         'password' => 'Admin123!',
-        'role' => 'administrateur', // ou 'admin' selon schema.sql
+        'role' => 'admin', // ou 'admin' selon schema.sql
     ],
 ];
 

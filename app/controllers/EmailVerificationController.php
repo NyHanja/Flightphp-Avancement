@@ -2,7 +2,7 @@
 class EmailVerificationController {
 
   public static function show($token) {
-    $verification = (new EmailVerificationRepository(Flight::db()))->findValid(hash('sha256', (string)$token));
+    $verification = (new EmailVerificationModel(Flight::db()))->findValid(hash('sha256', (string)$token));
 
     if (!$verification) {
       self::render('auth/verify_invalid', [], 'Lien expiré');
@@ -12,7 +12,7 @@ class EmailVerificationController {
   }
 
   public static function confirm($token) {
-    $verifications = new EmailVerificationRepository(Flight::db());
+    $verifications = new EmailVerificationModel(Flight::db());
     $verification = $verifications->findValid(hash('sha256', (string)$token));
 
     if (!$verification) {
@@ -21,7 +21,7 @@ class EmailVerificationController {
     }
 
     $userId = (int)$verification['user_id'];
-    $users = new UserRepository(Flight::db());
+    $users = new UserModel(Flight::db());
 
     if ($users->emailUsedByOther($verification['email'], $userId)) {
       $verifications->invalidateAll($userId);
@@ -46,7 +46,7 @@ class EmailVerificationController {
 
   public static function resend() {
     Auth::requireRole(['vendeur', 'gerant', 'admin']);
-    $user = (new UserRepository(Flight::db()))->findById(Auth::user()['id']);
+    $user = (new UserModel(Flight::db()))->findById(Auth::user()['id']);
 
     if ($user['email_verified_at'] !== null && $user['pending_email'] === null) {
       Flash::set('success', 'Votre adresse e-mail est déjà confirmée.');
@@ -55,7 +55,7 @@ class EmailVerificationController {
     }
 
     $email = $user['pending_email'] ?? $user['email'];
-    if (EmailVerificationService::sendLink((int)$user['id'], $user['prenom'], $email)) {
+    if (EmailVerificationModel::sendLink((int)$user['id'], $user['prenom'], $email)) {
       Flash::set('success', 'Un nouveau lien de confirmation a été envoyé à ' . $email . '.');
     } else {
       Flash::set('error', 'Trop de demandes. Réessayez dans une heure.');

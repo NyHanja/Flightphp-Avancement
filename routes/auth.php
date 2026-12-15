@@ -10,16 +10,6 @@ Flight::route('POST /login', ['AuthController', 'postLogin']);
 
 Flight::route('POST /logout', ['AuthController', 'logout']);
 
-Flight::route('GET /test-gerant', function () {
-    Auth::requireRole(['gerant', 'admin']);
-    echo 'Page réservée au gérant et à l\'admin';
-});
-
-Flight::route('GET /test-connecte', function () {
-    Auth::requireRole(['vendeur', 'gerant', 'admin']);
-    echo 'Page pour tous les connectés';
-});
-
 Flight::route('GET /users', ['UserController', 'index']);
 
 Flight::route('GET /profile', ['ProfileController', 'show']);
