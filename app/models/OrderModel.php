@@ -496,4 +496,38 @@ final class OrderModel
 
         return ['ok' => false, 'error' => "Transition de statut non autorisée ({$currentStatus} -> {$nextStatus})."];
     }
+
+        /** Liste des commandes au format de l'API v1 : id, client, montant, statut, date_cmd. */
+    public function lister(): array
+    {
+        $stmt = $this->pdo->query(
+            "SELECT o.id,
+                    c.nom AS client,
+                    o.total AS montant,
+                    o.statut,
+                    date(o.date_commande) AS date_cmd
+               FROM orders o
+              INNER JOIN customers c ON c.id = o.customer_id
+              ORDER BY o.id DESC"
+        );
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    /** Une commande au format de l'API v1, ou null si elle n'existe pas. */
+    public function trouver(int $id): ?array
+    {
+        $stmt = $this->pdo->prepare(
+            "SELECT o.id,
+                    c.nom AS client,
+                    o.total AS montant,
+                    o.statut,
+                    date(o.date_commande) AS date_cmd
+               FROM orders o
+              INNER JOIN customers c ON  c.id = o.customer_id
+              WHERE o.id = ?"
+        );
+        $stmt->execute([$id]);
+        $commande = $stmt->fetch(PDO::FETCH_ASSOC);
+        return $commande? $commande : null;
+    }
 }
