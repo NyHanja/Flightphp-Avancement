@@ -24,10 +24,22 @@ Flight::path(dirname(__DIR__) . '/app/models');
 Flight::path(dirname(__DIR__) . '/app/controllers');
 
 
-// Page 404 aux couleurs de la charte (adresse inexistante, ou Flight::notFound() dans un contrôleur).
+// Page 404 : JSON pour l'API, page aux couleurs de la charte pour le site.
 Flight::map('notFound', function () {
+    if (str_starts_with(Flight::request()->url, '/api')) {
+        Reponse::erreur("Route introuvable", 404);
+    }
     Flight::render('errors/404', [], 'content');
     Flight::halt(404, Flight::view()->fetch('layout', ['title' => 'Page introuvable']));
+});
+
+// API : un verbe non prévu sur une route existante répond 405 en JSON.
+Flight::map('methodNotFound', function ($route) {
+    if (str_starts_with(Flight::request()->url, '/api')) {
+        Flight::response()->header('Allow', implode(', ', $route->methods));
+        Reponse::erreur('Méthode non autorisée sur cette route', 405);
+    }
+    Flight::halt(405, 'Méthode non autorisée');
 });
 
 // Rendu final : page d'erreur simple, le détail n'est écrit que dans le journal du serveur.
@@ -39,12 +51,16 @@ if (!$debug) {
     });
 }
 
-// Sécurité : toute requête POST doit contenir le bon jeton CSRF.
-Csrf::check();
+// Sécurité : clé d'API pour /api, protections du site (CSRF, e-mail vérifié, doublons) pour le reste.
+$isApi = str_starts_with(Flight::request()->url, '/api');
 
-Auth::blockUnverifiedWrites();
-
-Idempotency::check();
+if ($isApi) {
+    ApiAuth::check();
+} else {
+    Csrf::check();
+    Auth::blockUnverifiedWrites();
+    Idempotency::check();
+}
 
 // Routes
 require_once __DIR__ . '/routes.php';
