@@ -130,7 +130,7 @@ $fmtAr = static fn(int $amount): string => number_format($amount, 0, ',', ' ') .
                     ?>
                     <tr>
                         <td class="fw-semibold">#<?= $id ?></td>
-                        <td><?= e((string) ($order['created_at'] ?? '')) ?></td>
+                        <td><?= e((string) ($order['date_commande'] ?? '')) ?></td>
                         <td><?= e((string) ($order['customer_nom'] ?? '')) ?></td>
                         <td><?= e(trim((string) ($order['user_prenom'] ?? '') . ' ' . (string) ($order['user_nom'] ?? ''))) ?></td>
                         <td><span class="badge <?= e($badgeClass) ?>"><?= e($statusLabel) ?></span></td>

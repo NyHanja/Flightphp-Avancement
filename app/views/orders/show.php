@@ -85,7 +85,7 @@ $fmtAr = static fn(int $amount): string => number_format($amount, 0, ',', ' ') .
             <dd class="col-sm-9"><?= e(trim((string) ($order['user_prenom'] ?? '') . ' ' . (string) ($order['user_nom'] ?? ''))) ?></dd>
 
             <dt class="col-sm-3 text-muted">Date</dt>
-            <dd class="col-sm-9"><?= e((string) ($order['created_at'] ?? '')) ?></dd>
+            <dd class="col-sm-9"><?= e((string) ($order['date_commande'] ?? '')) ?></dd>
 
             <dt class="col-sm-3 text-muted">Total commande</dt>
             <dd class="col-sm-9 fw-bold fs-5 mb-0"><?= e($fmtAr($total)) ?></dd>
