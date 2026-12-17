@@ -4,12 +4,17 @@ class CommandeControllerV1
     public static function lister(): void
     {
         $model = new OrderModel(Flight::db());
-        Flight::json($model->lister());
+        Reponse::ok($model->lister());
     }
 
     public static function lire(string $id): void
     {
         $model = new OrderModel(Flight::db());
-        Flight::json($model->trouver((int)$id));
+        $commande = $model->trouver((int)$id);
+
+        if ($commande === null) {
+            Reponse::erreur("Commande introuvable", 404);
+        }
+        Reponse::ok($commande);
     }
 }
