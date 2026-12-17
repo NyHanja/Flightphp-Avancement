@@ -15,8 +15,8 @@
 |--------|----------|--------|-------------------|---------------------|
 | 0 | Préparation | À faire | | |
 | 1 | Isoler le modèle | À faire | | |
-| 2 | Première route API v1 | À faire | | |
-| 3 | Codes HTTP et erreurs JSON | À faire | | |
+| 2 | Première route API v1 | Fait | 60 | a1b2c3d |
+| 3 | Codes HTTP et erreurs JSON | Fait | 60 | 0beead3 |
 | 4 | POST, PUT, DELETE | À faire | | |
 | 5 | Validation et format d'erreur v1 | À faire | | |
 | 6 | Pourquoi versionner (exercice) | À faire | | |
@@ -34,13 +34,29 @@ Collez, pour chaque partie terminée, la commande `curl` utilisée et les premi�
 ### Partie 2 — `GET /api/v1/commandes`
 
 ```
-(commande + réponse)
+$ curl -i http://localhost:8080/api/v1/commandes/1
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{"id":1,"client":"Coll\u00e8ge Saint-Michel Amparibe","montant":251000,"statut":"delivered","date_cmd":"2026-11-02"}
+
+$ curl -i http://localhost:8080/api/v1/commandes
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+[{"id":12,"client":"Ancien Client Archiv\u00e9","montant":22900,"statut":"delivered","date_cmd":"2026-10-15"}, …]
 ```
 
 ### Partie 3 — 404 JSON
 
+### Partie 3
 ```
-(commande + réponse)
+GET /api/v1/commandes            (sans clé)  -> 401 {"erreur":"Clé d'API absente ou invalide"}
+GET /api/v1/commandes/1          (avec clé)  -> 200 {"id":1,"client":"Collège Saint-Michel Amparibe","montant":251000,"statut":"delivered","date_cmd":"2026-11-02"}
+GET /api/v1/commandes/99999      (avec clé)  -> 404 {"erreur":"Commande introuvable"}
+GET /api/v1/inconnu              (avec clé)  -> 404 {"erreur":"Route introuvable"}
+DELETE /api/v1/commandes         (avec clé)  -> 405 Allow: GET, HEAD, OPTIONS {"erreur":"Méthode non autorisée sur cette route"}
+GET /nimporte                    (site)      -> 404 page HTML habituelle
 ```
 
 ### Partie 4 — POST / PUT / DELETE
@@ -86,7 +102,9 @@ Collez, pour chaque partie terminée, la commande `curl` utilisée et les premi�
 
 **Partie 2 — Que renvoie l'API quand la table est vide ? Est-ce du JSON valide ?**
 
-…
+Elle renvoie `[]` avec le code 200 : `fetchAll()` donne un tableau PHP vide, que `Flight::json()` écrit `[]`. C'est du JSON valide (une liste vide) : un programme qui utilise l'API peut toujours la parcourir comme une liste, sans cas particulier.
+
+Comparaison avec la page `/orders` : les données sont les mêmes (client, montant égal au « Total commande », statut, date), car elles viennent du même modèle. Seule la forme change : le JSON donne les valeurs brutes (montant 147000, statut "draft", date "2026-11-08", clés techniques comme date_cmd), la page les met en forme pour un humain (« 147 000 Ar », « Brouillon »). La page affiche aussi des données absentes du JSON v1 : le vendeur, les lignes et les catégories.
 
 **Partie 7 — Pourquoi n'est-il pas nécessaire de dupliquer le SQL entre la v1 et la v2 ?**
 
@@ -119,8 +137,9 @@ Collez, pour chaque partie terminée, la commande `curl` utilisée et les premi�
 
 | Partie | Difficulté | Solution trouvée (ou question restée ouverte) |
 |--------|------------|-----------------------------------------------|
-| | | |
-| | | |
+| 2 | La date des commandes était vide sur les pages web, alors que l'API l'affichait | Les vues lisaient `created_at` au lieu de la vraie colonne `date_commande` ; corrigé dans orders/index.php et orders/show.php |
+| 3 | J'avais écrit $_SERVER['key'] : la clé envoyée était toujours vide, donc toujours 401 | PHP range l'en-tête X-API-Key dans $_SERVER['HTTP_X_API_KEY'] |
+| 3 | Tests en 401 alors que le code était bon | J'avais laissé "votre_cle_ici" dans la variable K au lieu de ma vraie clé de config.local.php |
 | | | |
 
 ---
@@ -131,8 +150,8 @@ L'IA est autorisée. Notez chaque usage significatif.
 
 | Partie | Outil utilisé | Demande formulée (résumé) | Réponse utilisée telle quelle, adaptée ou rejetée ? | Vérification faite (test, lecture, curl) |
 |--------|---------------|---------------------------|------------------------------------------------------|-------------------------------------------|
-| | | | | |
-| | | | | |
+| 2 | Claude | Squelette des méthodes lister() et trouver() du modèle et du contrôleur v1, à compléter | Adaptée : code complété par nous, puis corrigé après relecture | curl -i sur la liste, une commande et une commande inexistante |
+| 3 | Squelette avec trous (Reponse, notFound, ApiAuth) ; j'ai complété les TODO | Correction de $_SERVER['key'] en $_SERVER['HTTP_X_API_KEY'] |
 | | | | | |
 
 Question : citez une proposition de l'IA que vous avez dû corriger, et expliquez l'erreur.
